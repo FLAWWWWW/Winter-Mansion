@@ -204,6 +204,7 @@ MonoBehaviour:
     m_Bits: 64
   numFoundColliders: 0
   hoverController: {fileID: 0}
+  promptController: {fileID: 0}
 --- !u!114 &295772169827412733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,20 +244,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9312ac90001967f49ac670c7933d6bc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathSequenceController
-  _healthSource: {fileID: 0}
-  _playerController: {fileID: 0}
   _globalVolume: {fileID: 0}
+  _blackFadeGroup: {fileID: 0}
+  _gameOverRoot: {fileID: 0}
+  _gameOverCanvasGroup: {fileID: 0}
+  _buttonsCanvasGroup: {fileID: 0}
+  _buttonsAppearDelay: 1
+  _buttonsFadeDuration: 0.4
+  _buttonsRectTransform: {fileID: 0}
+  _buttonsSlideDistance: 40
   _vignetteDuration: 2
   _finalVignetteIntensity: 0.9
   _finalVignetteSmoothness: 0.9
   _accelerationPower: 2
-  _heartbeatClip: {fileID: 8300000, guid: 2bf0d744ba609ce47bf78120c13335c3, type: 3}
-  _heartbeatMaxVolume: 0.9
-  _heartbeatStartPitch: 0.9
-  _heartbeatEndPitch: 1.4
-  _ambienceVolumeAtEnd: 0.035
-  _heartbeatFadeOutDuration: 0.25
-  _gameOverFont: {fileID: 0}
-  _mainMenuSceneName: Main
   _blackFadeDuration: 0.2
   _gameOverFadeDuration: 0.4
+  _heartbeatSource: {fileID: 0}
+  _heartbeatClip: {fileID: 8300000, guid: 2bf0d744ba609ce47bf78120c13335c3, type: 3}
+  _heartbeatMaxVolume: 0.9
+  _heartbeatPitch: 1.15
+  _onDeathStarted:
+    m_PersistentCalls:
+      m_Calls: []
