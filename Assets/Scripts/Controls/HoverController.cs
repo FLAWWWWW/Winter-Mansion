@@ -16,8 +16,11 @@ public class HoverController : MonoBehaviour
         foreach (GameObject t in targets)
         {
             if (t == null) continue;
-            Renderer r = t.GetComponentInChildren<Renderer>();
-            if (r != null) set.Add(r);
+            foreach (Renderer r in t.GetComponentsInChildren<Renderer>(false))
+            {
+                if (r.enabled)
+                    set.Add(r);
+            }
         }
         wantedByOwner[owner] = set;
         Refresh();
