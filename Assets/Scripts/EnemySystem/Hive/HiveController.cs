@@ -50,6 +50,17 @@ public class HiveController : EnemyController
     [SerializeField] private UnityEvent _onDestroyed;
 
 
+    [Header("Hive — Opening")]
+    [Tooltip("Animator улья (если пусто — ищется среди дочерних объектов).")]
+    [SerializeField] private Animator _animator;
+    [Tooltip("Имя Trigger-параметра в Animator для анимации открытия.")]
+    [SerializeField] private string _openTrigger = "Open";
+    [Tooltip("Сколько секунд длится анимация открытия перед спавном врагов.")]
+    [SerializeField, Min(0f)] private float _openDuration = 0.8f;
+    [Tooltip("Запасное HP, если в CharSheet указано 0.")]
+    [SerializeField, Min(1)] private int _fallbackMaxHp = 30;
+    [SerializeField] private UnityEvent _onOpened;
+
     [Header("Hive — Visual")]
     [Tooltip("Эффект появления врага (необязательно).")]
     [SerializeField] private GameObject _spawnEffectPrefab;
@@ -60,8 +71,12 @@ public class HiveController : EnemyController
 
     private readonly List<EnemyController> _minions = new List<EnemyController>();
     private int _turnsTaken;
+    private bool _hasOpened;
+    private bool _isOpening;
 
     public float TurnDuration => _turnDuration;
+    public bool HasOpened => _hasOpened;
+    public bool IsOpening => _isOpening;
 
 
     // Улей не двигается — NavMeshAgent и EnemyMover не нужны.
@@ -75,8 +90,77 @@ public class HiveController : EnemyController
     {
         base.Awake();
 
+        if (GetMaxHealth() <= 0)
+            OverrideMaxHealth(_fallbackMaxHp);
+
+        if (_animator == null)
+            _animator = GetComponentInChildren<Animator>();
+
         if (_minionPrefab == null)
             Debug.LogError($"{name}: Minion Prefab is not assigned — hive can't spawn enemies.", this);
+    }
+
+
+    // =========================================
+    // OPENING
+    // =========================================
+
+    /// <summary>Проигрывает анимацию открытия и после этого вводит улей в бой.</summary>
+    public void OpenAndJoinCombat()
+    {
+        if (_hasOpened || _isOpening || GetHealth() <= 0)
+            return;
+
+        StartCoroutine(OpenAndJoinRoutine());
+    }
+
+    private IEnumerator OpenAndJoinRoutine()
+    {
+        yield return OpenRoutine();
+
+        if (this != null && GetHealth() > 0 && CombatManager.Instance != null)
+            CombatManager.Instance.TryJoinCombat(this);
+    }
+
+    /// <summary>Проигрывает анимацию открытия улья (Animator или процедурное раскрытие).</summary>
+    public IEnumerator OpenRoutine()
+    {
+        if (_hasOpened || _isOpening)
+            yield break;
+
+        _isOpening = true;
+        _onOpened?.Invoke();
+
+        bool playedAnimator = false;
+        if (_animator != null && !string.IsNullOrEmpty(_openTrigger))
+        {
+            _animator.SetTrigger(_openTrigger);
+            playedAnimator = true;
+        }
+
+        if (playedAnimator)
+        {
+            if (_openDuration > 0f)
+                yield return new WaitForSeconds(_openDuration);
+        }
+        else if (_openDuration > 0f)
+        {
+            // Запасной визуал, если на улье нет Animator: плавное раскрытие масштабом.
+            Vector3 baseScale = transform.localScale;
+            float elapsed = 0f;
+            while (elapsed < _openDuration)
+            {
+                elapsed += Time.deltaTime;
+                float k = Mathf.Clamp01(elapsed / _openDuration);
+                float pulse = 1f + Mathf.Sin(k * Mathf.PI) * 0.2f;
+                transform.localScale = baseScale * pulse;
+                yield return null;
+            }
+            transform.localScale = baseScale;
+        }
+
+        _isOpening = false;
+        _hasOpened = true;
     }
 
 
