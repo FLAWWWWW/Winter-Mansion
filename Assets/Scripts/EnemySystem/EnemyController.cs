@@ -1,5 +1,12 @@
 using UnityEngine;
 
+public enum EnemyAttackStyle
+{
+    Auto,
+    Melee,
+    Ranged
+}
+
 public class EnemyController : EntityController
 {
     [SerializeField] public float speed = 2f;
@@ -7,6 +14,20 @@ public class EnemyController : EntityController
     [SerializeField] public float alarmRange = 5f;
     [SerializeField] public Transform player;
     [SerializeField] public float attackRange = 1f;
+
+    [Header("Attack")]
+    [SerializeField] private int attackDamage = 5;
+    [SerializeField] private EnemyAttackStyle attackStyle = EnemyAttackStyle.Auto;
+    [SerializeField] private Color attackVfxColor = new Color(1f, 0.3f, 0.2f, 1f);
+    [SerializeField] private AudioClip attackSound;
+
+    public int AttackDamage => attackDamage;
+    public Color AttackVfxColor => attackVfxColor;
+    public AudioClip AttackSound => attackSound;
+    public EnemyAttackStyle ResolvedAttackStyle =>
+        attackStyle != EnemyAttackStyle.Auto
+            ? attackStyle
+            : (attackRange <= 2.5f ? EnemyAttackStyle.Melee : EnemyAttackStyle.Ranged);
 
 
     // PATROL STATE VARIABLES

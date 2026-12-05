@@ -4,8 +4,7 @@ using System.Collections;
 public class InCombatState : IEnemyState
 {
     private const float Epsilon = 0.001f;
-    private const int AttackDamage = 5;        // урон одной атаки
-    private const float EndTurnDelay = 1f;     // пауза перед концом хода, чтобы игрок успел увидеть удар
+    private const float EndTurnDelay = 0.6f;     // пауза после удара перед концом хода
     private const float StopRangeFactor = 0.9f; // останавливаемся чуть ближе дистанции атаки, чтобы точно попасть
 
     private readonly EnemyController enemy;
@@ -72,8 +71,15 @@ public class InCombatState : IEnemyState
 
         if (InAttackRange())
         {
-            if (me.CanCast) Attack();   // атакует, только если ему не запрещено
-            EndTurnLater();
+            if (me.CanCast && me.hasAction)
+            {
+                turnEnding = true;
+                enemy.StartCoroutine(AttackThenEndTurn());
+            }
+            else
+            {
+                EndTurnLater();
+            }
             return;
         }
 
@@ -140,13 +146,25 @@ public class InCombatState : IEnemyState
         mover?.Stop();
     }
 
-    private void Attack()
+    private IEnumerator AttackThenEndTurn()
     {
-        if (!me.hasAction) return;
-
         Debug.Log(enemy.name + " attacks player!");
-        player.GetComponent<EntityController>().TakeDamage(AttackDamage);
         me.UseAction();
+
+        yield return EnemyAttackVfx.PlayAttack(enemy, player, () =>
+        {
+            if (player == null) return;
+            EntityController targetEntity = player.GetComponent<EntityController>();
+            if (targetEntity != null)
+                targetEntity.TakeDamage(enemy.AttackDamage);
+        });
+
+        yield return new WaitForSeconds(EndTurnDelay);
+
+        if (isMyTurn && CombatManager.combatActive)
+        {
+            CombatManager.Instance.EndTurn();
+        }
     }
 
     // ---------- НАЧАЛО И КОНЕЦ ХОДА ----------

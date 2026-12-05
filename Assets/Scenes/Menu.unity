@@ -3730,7 +3730,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: 0}
+  m_AnchoredPosition: {x: 211, y: 0}
   m_SizeDelta: {x: 36, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &772307959
@@ -5437,7 +5437,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Audio.Systems.BackgroundMusicSystem
   _persistBetweenScenes: 0
   _audioSource: {fileID: 1006132313}
-  _backgroundMusic: {fileID: 0}
+  _backgroundMusic: {fileID: 8300000, guid: ed8fcc3572e011449a82b787020858a8, type: 3}
   _playOnStart: 1
 --- !u!82 &1006132313
 AudioSource:
@@ -7237,7 +7237,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 200.00003, y: 0}
+  m_AnchoredPosition: {x: 196, y: 0}
   m_SizeDelta: {x: 36, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1456139271

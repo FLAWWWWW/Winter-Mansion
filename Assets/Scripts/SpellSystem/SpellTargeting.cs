@@ -62,7 +62,7 @@ public class SpellTargeting : MonoBehaviour
         }
         else if (currentSpell.scopeType == ScopeType.Cone)
         {
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, floorMask))
+            if (TryGetGroundPoint(ray, out RaycastHit hit))
             {
                 Vector3 dir = (hit.point - currentCaster.transform.position).normalized;
                 dir.y = 0f;
@@ -88,7 +88,7 @@ public class SpellTargeting : MonoBehaviour
         }
         else if (currentSpell.scopeType == ScopeType.GroundPoint)
         {
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, floorMask))
+            if (TryGetGroundPoint(ray, out RaycastHit hit))
             {
                 preview.ShowCircle(currentCaster.transform.position, hit.point.y, currentSpell.range);
 
@@ -130,13 +130,56 @@ public class SpellTargeting : MonoBehaviour
 
     private void ConfirmTargeting(RaycastHit hit)
     {
-        EntityController enemy = hit.collider.GetComponentInParent<EntityController>();
-        Vector3 dir = (hit.point - currentCaster.transform.position).normalized;
+        // У точки с «математической» плоскости пола коллайдера нет.
+        EntityController enemy = hit.collider != null
+            ? hit.collider.GetComponentInParent<EntityController>()
+            : null;
+
+        Vector3 dir = hit.point - currentCaster.transform.position;
+        dir.y = 0f;
+        dir.Normalize();
         TargetInfo info = new TargetInfo(hit.point + Vector3.up * 0.5f, enemy, dir);
 
         EndTargeting();                    // сначала закрываем состояние
         OnTargetConfirmed?.Invoke(info);   // потом сообщаем наружу
     }
+
+    // ---------- точка на полу под курсором ----------
+
+    /// <summary>
+    /// Точка на полу под курсором для конуса и GroundPoint.
+    /// 1) слой Floor; 2) любая геометрия, кроме персонажей/UI (полы часто лежат на Default);
+    /// 3) если ни во что не попали — горизонтальная плоскость на уровне ног кастера.
+    /// </summary>
+    private bool TryGetGroundPoint(Ray ray, out RaycastHit hit)
+    {
+        int floorMask = LayerMask.GetMask("Floor");
+        if (floorMask != 0 && Physics.Raycast(ray, out hit, 200f, floorMask, QueryTriggerInteraction.Ignore))
+            return true;
+
+        int geometryMask = Physics.DefaultRaycastLayers
+                           & ~LayerMask.GetMask("Entity", "UI", "Ignore Raycast");
+
+        if (Physics.Raycast(ray, out hit, 200f, geometryMask, QueryTriggerInteraction.Ignore) &&
+            hit.normal.y > 0.5f)   // только «полоподобные» поверхности, не стены
+        {
+            return true;
+        }
+
+        // Запасной вариант: математическая плоскость пола под кастером.
+        float floorY = currentCaster != null ? VfxKit.Ground(currentCaster.transform.position).y : 0f;
+        Plane plane = new Plane(Vector3.up, new Vector3(0f, floorY, 0f));
+
+        if (plane.Raycast(ray, out float distance))
+        {
+            hit = new RaycastHit { point = ray.GetPoint(distance), normal = Vector3.up };
+            return true;
+        }
+
+        hit = default;
+        return false;
+    }
+
 
     // ---------- выбор врага курсором ----------
 

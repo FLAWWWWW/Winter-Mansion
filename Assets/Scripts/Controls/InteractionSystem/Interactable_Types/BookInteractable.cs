@@ -31,7 +31,25 @@ public class BookInteractable : MonoBehaviour, IInteractable
     };
 
 
+    [Header("Visual Swap (optional)")]
+    [Tooltip("Объект закрытой записки/книги на сцене.")]
+    [SerializeField] private GameObject closedModel;
+    [Tooltip("Объект открытой записки/книги на сцене.")]
+    [SerializeField] private GameObject openedModel;
+
+    private bool _hasBeenOpened;
+
     public string InteractionPrompt => prompt;
+
+
+    private void Awake()
+    {
+        if (closedModel != null)
+            closedModel.SetActive(true);
+
+        if (openedModel != null)
+            openedModel.SetActive(false);
+    }
 
 
     public bool Interact(Interactor interactor)
@@ -54,7 +72,26 @@ public class BookInteractable : MonoBehaviour, IInteractable
             return false;
 
 
-        return bookReader.Open(title, pages);
+        bool opened = bookReader.Open(title, pages);
+        if (opened)
+            ShowOpenedModel();
+
+        return opened;
+    }
+
+
+    private void ShowOpenedModel()
+    {
+        if (_hasBeenOpened)
+            return;
+
+        _hasBeenOpened = true;
+
+        if (closedModel != null)
+            closedModel.SetActive(false);
+
+        if (openedModel != null)
+            openedModel.SetActive(true);
     }
 
 

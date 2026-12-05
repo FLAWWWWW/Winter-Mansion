@@ -915,7 +915,9 @@ MonoBehaviour:
   _steps:
   - spell: {fileID: 11400000, guid: a0db84a77b92691439ce3c3d78cef402, type: 2}
     hintText: "\u0422\u044B \u0443\u043F\u0430\u043B, \u0442\u0435\u0431\u0435 \u0431\u043E\u043B\u044C\u043D\u043E,
-      \u0437\u0430\u0445\u0438\u043B\u044C\u0441\u044F"
+      \u0437\u0430\u0445\u0438\u043B\u044C\u0441\u044F. \u041D\u0430\u0436\u043C\u0438
+      F \u0438 \u0441\u044B\u0433\u0440\u0430\u0439 \u043D\u0443\u0436\u043D\u0443\u044E
+      \u043A\u043E\u043C\u0431\u0438\u043D\u0430\u0446\u0438\u044E \u043D\u043E\u0442."
     retryText: 
     turnOnLights: 0
     completeOnCombo: 1
@@ -995,6 +997,7 @@ MonoBehaviour:
   smoothTime: 0.4
   lookAhead: 1
   lookAheadSmooth: 0.4
+  lookAheadHoldTime: 0.15
 --- !u!1001 &141557801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5312,6 +5315,7 @@ MonoBehaviour:
   smoothTime: 0.4
   lookAhead: 1
   lookAheadSmooth: 0.4
+  lookAheadHoldTime: 0.15
 --- !u!1 &379245426
 GameObject:
   m_ObjectHideFlags: 0

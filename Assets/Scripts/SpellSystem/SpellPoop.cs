@@ -7,9 +7,6 @@ public static class SpellPoop
 
     public static void Cast(SpellData spell, EntityController caster, TargetInfo target)
     {
-        if (spell.effectType.HasFlag(EffectType.Spawn))
-            Spawn(spell, caster, target);
-
         int roll = RandomizeDamage(spell);   // один бросок на всех целей, как в DnD
 
         // Цепное заклинание: эффекты применяются по очереди, по мере прыжков разряда.
@@ -19,8 +16,21 @@ public static class SpellPoop
             return;
         }
 
-        foreach (EntityController t in ResolveTargets(spell, caster, target))
-            ApplyEffects(spell, caster, t, roll);
+        List<EntityController> targets = ResolveTargets(spell, caster, target);
+
+        // Эффекты применяются в момент «попадания» визуала (снаряд долетел, волна дошла).
+        void Impact()
+        {
+            if (spell.effectType.HasFlag(EffectType.Spawn))
+                Spawn(spell, caster, target);
+
+            foreach (EntityController t in targets)
+                ApplyEffects(spell, caster, t, roll);
+        }
+
+        // Нет визуала — применяем сразу.
+        if (!SpellVfx.Play(spell, caster, target, targets, Impact))
+            Impact();
     }
 
     private static List<EntityController> ResolveTargets(SpellData spell, EntityController caster, TargetInfo target)

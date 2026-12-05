@@ -3,6 +3,9 @@ using UnityEngine;
 [System.Flags]
 public enum EffectType { None = 0, Damage = 1, Heal = 2, Spawn = 4, ApplyStatus = 8, Dispel = 16, Chain = 32 }
 
+/// <summary>Визуальный эффект заклинания (SpellVfx). Auto — выбрать по типу заклинания.</summary>
+public enum SpellVisual { Auto, None, Healing, SoundWave, Charm, FalseNote, LightOrb }
+
 [CreateAssetMenu(fileName = "NewSpell", menuName = "Spells/Spell Data")]
 public class SpellData : ScriptableObject
 {
@@ -16,6 +19,13 @@ public class SpellData : ScriptableObject
     public float range;
     public float duration;                 // в раундах
     public float energyCost;
+
+    [Header("Visual")]
+    [Tooltip("Эффект при касте. Auto: Heal → Healing, Cone → SoundWave, Dispel → FalseNote, " +
+             "ApplyStatus → Charm, GroundPoint → LightOrb. Цепные заклинания рисуют молнию сами.")]
+    public SpellVisual visual = SpellVisual.Auto;
+    [Tooltip("Свой цвет эффекта (альфа 0 = цвет по умолчанию для этого эффекта).")]
+    public Color visualTint = new Color(1f, 1f, 1f, 0f);
 
     [Header("Chain (EffectType.Chain)")]
     [Tooltip("Максимум целей, включая первую (даже если врагов рядом больше).")]
