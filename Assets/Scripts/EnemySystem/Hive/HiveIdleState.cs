@@ -21,9 +21,12 @@ public class HiveIdleState : IEnemyState
         if (hive.player == null || CombatManager.Instance == null)
             return;
 
+        if (hive.HasOpened || hive.IsOpening)
+            return;
+
         float distance = Vector3.Distance(hive.transform.position, hive.player.position);
 
         if (distance <= hive.detectionRange)
-            CombatManager.Instance.TryJoinCombat(hive);
+            hive.OpenAndJoinCombat();
     }
 }

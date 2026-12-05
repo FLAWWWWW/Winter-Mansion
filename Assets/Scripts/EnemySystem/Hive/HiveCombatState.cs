@@ -57,6 +57,9 @@ public class HiveCombatState : IEnemyState
 
     private IEnumerator TurnRoutine()
     {
+        if (!hive.HasOpened)
+            yield return hive.OpenRoutine();
+
         hive.TakeHiveTurn();
 
         // Пауза, чтобы игрок увидел, что улей сделал.
