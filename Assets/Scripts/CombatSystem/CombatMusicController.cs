@@ -154,8 +154,10 @@ public class CombatMusicController : MonoBehaviour
         playerWeight = Mathf.MoveTowards(playerWeight, playerTarget, playerSpeed * dt);
         masterWeight = Mathf.MoveTowards(masterWeight, masterTarget, masterSpeed * dt);
 
-        combatSource.volume = combatWeight * masterWeight * musicVolume;
-        playerSource.volume = playerWeight * masterWeight * musicVolume;
+        float globalMusicVolume = AudioSystem.Instance != null ? AudioSystem.Instance.MusicVolume : 1f;
+        
+        combatSource.volume = combatWeight * masterWeight * musicVolume * globalMusicVolume;
+        playerSource.volume = playerWeight * masterWeight * musicVolume * globalMusicVolume;
 
         // Бой закончился и музыка полностью затихла
         if (masterTarget <= 0f && masterWeight <= 0f)

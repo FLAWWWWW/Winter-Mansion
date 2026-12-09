@@ -528,7 +528,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: OpenOptions
         m_Mode: 1
@@ -1083,7 +1083,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: SetMusicVolume
         m_Mode: 0
@@ -1478,7 +1478,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 710.32, y: -200}
+  m_AnchoredPosition: {x: 396, y: -200}
   m_SizeDelta: {x: 560, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &474595888
@@ -1567,7 +1567,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -347.7002, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2127,7 +2127,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: ContinueGame
         m_Mode: 1
@@ -3360,7 +3360,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -3517,7 +3517,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: BackFromOptions
         m_Mode: 1
@@ -3811,7 +3811,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: LoadGame
         m_Mode: 1
@@ -4171,152 +4171,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006046138}
   m_CullTransparentMesh: 1
---- !u!1 &1006132310
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1006132311}
-  - component: {fileID: 1006132313}
-  - component: {fileID: 1006132312}
-  m_Layer: 0
-  m_Name: BackgroundMusic
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1006132311
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006132310}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1286546798}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1006132312
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006132310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74fec280a68e457ebe4d202100cec8b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Audio.Systems.BackgroundMusicSystem
-  _persistBetweenScenes: 0
-  _audioSource: {fileID: 1006132313}
-  _backgroundMusic: {fileID: 8300000, guid: ed8fcc3572e011449a82b787020858a8, type: 3}
-  _playOnStart: 1
---- !u!82 &1006132313
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1006132310}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1038786954
 GameObject:
   m_ObjectHideFlags: 0
@@ -4835,7 +4689,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: OpenOptions
         m_Mode: 1
@@ -5091,7 +4945,7 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: SetMuteAll
         m_Mode: 0
@@ -5273,7 +5127,6 @@ Transform:
   m_Children:
   - {fileID: 1813369459}
   - {fileID: 632927478}
-  - {fileID: 1006132311}
   m_Father: {fileID: 2125837541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1286546799
@@ -5293,8 +5146,8 @@ MonoBehaviour:
   _musicSourceA: {fileID: 572772270}
   _musicSourceB: {fileID: 1957698147}
   _sfxSource: {fileID: 1855869379}
-  _menuMusic: {fileID: 8300000, guid: 53cd56aee87505a4f9afc2a8b51d136c, type: 3}
-  _explorationMusic: {fileID: 8300000, guid: e644193b4b560f441a9fbb4d484c6c05, type: 3}
+  _menuMusic: {fileID: 8300000, guid: 6b534ca4a4de0ea4c89606b10dac754c, type: 3}
+  _explorationMusic: {fileID: 8300000, guid: e46ffecdaba3a714e86d679356f5ac52, type: 3}
   _puzzleMusic: {fileID: 8300000, guid: cdd42aa8ac51fb849aadb4334f624193, type: 3}
   _crossfadeDuration: 2.5
   _defaultMasterVolume: 1
@@ -5405,7 +5258,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
         m_Mode: 1
@@ -5758,7 +5611,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1465251328
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6423,7 +6276,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: NewGame
         m_Mode: 1
@@ -6639,7 +6492,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: SetMasterVolume
         m_Mode: 0
@@ -6756,7 +6609,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: ReturnToTitle
         m_Mode: 1
@@ -7808,7 +7661,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
@@ -9323,7 +9176,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
@@ -9463,7 +9316,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2144635624}
         m_TargetAssemblyTypeName: WinterMansionMenuController, Assembly-CSharp
         m_MethodName: SetSfxVolume
         m_Mode: 0
@@ -9671,19 +9524,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd38720e366a1e542afe94184e27350b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinterMansionMenuController
-  _menuRoot: {fileID: 0}
-  _menuGroup: {fileID: 0}
-  _titlePage: {fileID: 0}
-  _pausePage: {fileID: 0}
-  _optionsPage: {fileID: 0}
-  _firstTitleButton: {fileID: 0}
-  _firstPauseButton: {fileID: 0}
-  _optionsBackButton: {fileID: 0}
-  _masterVolumeSlider: {fileID: 0}
-  _musicVolumeSlider: {fileID: 0}
-  _sfxVolumeSlider: {fileID: 0}
-  _muteAllToggle: {fileID: 0}
-  _statusText: {fileID: 0}
+  _menuRoot: {fileID: 1465251327}
+  _menuGroup: {fileID: 1465251329}
+  _titlePage: {fileID: 1717860077}
+  _pausePage: {fileID: 328106489}
+  _optionsPage: {fileID: 92957195}
+  _firstTitleButton: {fileID: 1604687371}
+  _firstPauseButton: {fileID: 1325935154}
+  _optionsBackButton: {fileID: 926521996}
+  _masterVolumeSlider: {fileID: 1625198673}
+  _musicVolumeSlider: {fileID: 369335687}
+  _sfxVolumeSlider: {fileID: 2112677975}
+  _muteAllToggle: {fileID: 1225537274}
+  _statusText: {fileID: 500795639}
   _fadeDuration: 0.35
   _blackout: {fileID: 2129388438}
   _screenFade: {fileID: 1595951320}

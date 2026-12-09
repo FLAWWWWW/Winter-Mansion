@@ -25,6 +25,7 @@ public enum WinterMansionMusicStates
 [DefaultExecutionOrder(-100)]
 public class AudioSystem : Singleton<AudioSystem>
 {
+    private bool _initialized;
     // =========================================
     // SOUND SYSTEM
     // =========================================
@@ -208,6 +209,7 @@ public class AudioSystem : Singleton<AudioSystem>
         }
 
         ApplyVolumeSettings();
+        _initialized = true;
     }
 
 
@@ -240,13 +242,14 @@ public class AudioSystem : Singleton<AudioSystem>
 
     protected override void OnDestroy()
     {
-        UnbindCombatManager();
-
-        SaveVolumeSettings();
+        if (Instance == this && _initialized)
+        {
+            UnbindCombatManager();
+            SaveVolumeSettings();
+        }
 
         base.OnDestroy();
     }
-
 
     private void OnApplicationQuit()
     {
