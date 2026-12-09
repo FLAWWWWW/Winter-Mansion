@@ -629,7 +629,6 @@ MonoBehaviour:
   _previousButton: {fileID: 0}
   _nextButton: {fileID: 0}
   _closeButton: {fileID: 0}
-  _screenFade: {fileID: 1365451460}
   _panelFadeDuration: 0.35
 --- !u!4 &60079205
 Transform:
@@ -690,6 +689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c55d04bad53b1984c99994759b58a491, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputModeController
+  _persistBetweenScenes: 0
 --- !u!1 &76388061
 GameObject:
   m_ObjectHideFlags: 0
@@ -3290,7 +3290,6 @@ MonoBehaviour:
   _solvedDisplayTime: 2
   _hourHand: {fileID: 126141494}
   _minuteHand: {fileID: 1357599327}
-  _screenFade: {fileID: 1365451460}
   _audioSource: {fileID: 418498329}
   _successSound: {fileID: 8300000, guid: a508ab36a490d5d4abc1fe9ebd37cbd6, type: 3}
   _onSolved:
@@ -4214,9 +4213,9 @@ MonoBehaviour:
   _sfxVolumeSlider: {fileID: 806809418}
   _muteAllToggle: {fileID: 1541810647}
   _statusText: {fileID: 1975245517}
+  _fadeDuration: 0.35
   _blackout: {fileID: 1882292229}
   _screenFade: {fileID: 1365451460}
-  _fadeDuration: 0.35
   _gameStarted: 1
   _tutorial: {fileID: 0}
   _restartButtonLabel: {fileID: 0}
@@ -13128,6 +13127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e40fb82e91df8cf438f2f94af7a0dc10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFade
+  _persistBetweenScenes: 0
   _fadeGroup: {fileID: 1365451461}
   _darkness: 0.65
   _fadeDuration: 0.6
@@ -17506,7 +17506,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionTrigger
   _sceneName: Level_2
-  _blackout: {fileID: 1882292229}
   _armedOnStart: 0
   _triggerHeight: 1.5
 --- !u!1 &1871174667

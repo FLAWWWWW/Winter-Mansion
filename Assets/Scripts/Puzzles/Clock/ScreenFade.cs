@@ -2,7 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 
-public class ScreenFade : MonoBehaviour
+public class ScreenFade : Singleton<ScreenFade>
 {
     [Header("Fade Settings")]
     [SerializeField] private CanvasGroup _fadeGroup;
@@ -17,15 +17,26 @@ public class ScreenFade : MonoBehaviour
 
     private void Awake()
     {
-        if (_fadeGroup == null)
-            _fadeGroup = GetComponent<CanvasGroup>();
+        base.Awake();
 
-        if (_fadeGroup == null)
+        if (Instance != this)
         {
-            Debug.LogError("ScreenFade requires CanvasGroup!", this);
             return;
         }
 
+        if (_fadeGroup == null)
+            _fadeGroup = GetComponent<CanvasGroup>();
+        
+        if (_fadeGroup == null)
+        {
+            Debug.LogError(
+                "ScreenFade requires CanvasGroup!",
+                this
+            );
+
+            return;
+        }
+        
         _fadeGroup.alpha = 0f;
         _fadeGroup.interactable = false;
         _fadeGroup.blocksRaycasts = false;

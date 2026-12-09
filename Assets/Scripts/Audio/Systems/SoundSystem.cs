@@ -50,7 +50,8 @@ public class SoundSystem : MonoBehaviour
     // Вместо [Inject] SettingsConfig — громкость SFX из существующего менеджера звука.
     private static float SettingsSfxVolume()
     {
-        WinterMansionAudioManager audio = WinterMansionAudioManager.Instance;
+        AudioSystem audio = AudioSystem.Instance;
+
         return audio != null ? audio.SfxVolume : 1f;
     }
 
