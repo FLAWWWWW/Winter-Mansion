@@ -8,23 +8,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/indexLayout.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level_1.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level_1.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Menu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Menu.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Audio/Systems/AudioSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Audio/Systems/AudioSystem.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Audio/Systems/BackgroundMusicSystem.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Audio/Systems/BackgroundMusicSystem.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Audio/WinterMansionAudioManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Audio/WinterMansionAudioManager.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CombatSystem/CombatMusicController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CombatSystem/CombatMusicController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/EnemySystem/EnemyAttackVfx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/EnemySystem/EnemyAttackVfx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Initialization/GameInitialization.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Initialization/GameInitialization.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/GameOver/DeathSequenceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/GameOver/DeathSequenceController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level_2.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level_2.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Controls/InputModeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Controls/InputModeController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Tutorial/TutorialController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Tutorial/TutorialController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenuUi/WinterMansionMenuController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenuUi/WinterMansionMenuController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Background.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Background.jpg.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Roboto-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Roboto-Bold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +42,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.2319795900996934E-22" />
-      <entry key="MS500" value="5.0354047267443966E-5" />
-      <entry key="S2" value="0.09589035566025156" />
-      <entry key="S5" value="0.5800027645222171" />
-      <entry key="S10" value="1.2222613939153812" />
-      <entry key="S30" value="2.1788846568972833" />
-      <entry key="S60" value="2.5496821246763837" />
-      <entry key="M2" value="2.7637648397629038" />
-      <entry key="M5" value="2.9026859327500447" />
-      <entry key="M10" value="2.950858745170187" />
-      <entry key="M15" value="2.9671304775205924" />
-      <entry key="M30" value="2.983510622754357" />
-      <entry key="H1" value="2.991741605920966" />
-      <entry key="H2" value="2.9958673701418044" />
-      <entry key="H4" value="2.9979328260579754" />
-      <entry key="D1" value="2.999655351633644" />
-      <entry key="W1" value="2.999950761594702" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000940329183474" />
+      <entry key="S5" value="1.0248154573049109" />
+      <entry key="S10" value="1.1740832986414877" />
+      <entry key="S30" value="1.8042637969557525" />
+      <entry key="S60" value="2.474101339675306" />
+      <entry key="M2" value="4.177348113078521" />
+      <entry key="M5" value="8.136448865508596" />
+      <entry key="M10" value="10.902650449853091" />
+      <entry key="M15" value="12.174900661389332" />
+      <entry key="M30" value="13.985287445563262" />
+      <entry key="H1" value="15.473518953917145" />
+      <entry key="H2" value="16.549711514693655" />
+      <entry key="H4" value="17.218010242807974" />
+      <entry key="D1" value="17.86073149612574" />
+      <entry key="W1" value="17.979870582829548" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000000002" />
-      <entry key="MS500" value="1.0007258705978668" />
-      <entry key="S2" value="1.164140140678019" />
-      <entry key="S5" value="1.485384518803039" />
-      <entry key="S10" value="1.6966954275743733" />
-      <entry key="S30" value="1.8865045863076955" />
-      <entry key="S60" value="1.9415437251172647" />
-      <entry key="M2" value="1.9703317603362598" />
-      <entry key="M5" value="1.9880253753631631" />
-      <entry key="M10" value="1.9939946556009058" />
-      <entry key="M15" value="1.9959924192054186" />
-      <entry key="M30" value="1.9979941979818414" />
-      <entry key="H1" value="1.9989965955807063" />
-      <entry key="H2" value="1.9994981718746194" />
-      <entry key="H4" value="1.9997490544504752" />
-      <entry key="D1" value="1.9999581713679038" />
-      <entry key="W1" value="1.999994024374006" />
+      <entry key="MS100" value="8.94802054772856E-6" />
+      <entry key="MS500" value="0.09780147271706394" />
+      <entry key="S2" value="0.559284009737849" />
+      <entry key="S5" value="0.8131831693830074" />
+      <entry key="S10" value="1.0484311165767066" />
+      <entry key="S30" value="1.739598880200374" />
+      <entry key="S60" value="2.4672943572498425" />
+      <entry key="M2" value="4.468542092062798" />
+      <entry key="M5" value="9.34153261005215" />
+      <entry key="M10" value="12.800721565681805" />
+      <entry key="M15" value="14.358307743748096" />
+      <entry key="M30" value="16.38328117850441" />
+      <entry key="H1" value="17.829896770366553" />
+      <entry key="H2" value="18.786415583683702" />
+      <entry key="H4" value="19.35437936585016" />
+      <entry key="D1" value="19.886312766347388" />
+      <entry key="W1" value="19.98359999482221" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2055073728384057E-5" />
-      <entry key="MS500" value="0.10389267523972348" />
-      <entry key="S2" value="0.7268473614466889" />
-      <entry key="S5" value="1.6798366099716318" />
-      <entry key="S10" value="2.6476375958902465" />
-      <entry key="S30" value="3.944297230787913" />
-      <entry key="S60" value="4.425480510611212" />
-      <entry key="M2" value="4.699789432123652" />
-      <entry key="M5" value="4.876625205080381" />
-      <entry key="M10" value="4.937748152237287" />
-      <entry key="M15" value="4.9583721171136" />
-      <entry key="M30" value="4.979122425592186" />
-      <entry key="H1" value="4.989545246622706" />
-      <entry key="H2" value="4.994768624501268" />
-      <entry key="H4" value="4.99738331163819" />
-      <entry key="D1" value="4.999563746221776" />
-      <entry key="W1" value="4.999937674625336" />
+      <entry key="MS100" value="0.0017121205494459231" />
+      <entry key="MS500" value="0.28059429668301705" />
+      <entry key="S2" value="0.8998168711922586" />
+      <entry key="S5" value="1.4124571489603206" />
+      <entry key="S10" value="1.939624467607738" />
+      <entry key="S30" value="3.38980358665195" />
+      <entry key="S60" value="4.837703764465787" />
+      <entry key="M2" value="8.566397942148162" />
+      <entry key="M5" value="17.422038914170553" />
+      <entry key="M10" value="23.66709139781369" />
+      <entry key="M15" value="26.506510787837268" />
+      <entry key="M30" value="30.35350240101887" />
+      <entry key="H1" value="33.29521418398699" />
+      <entry key="H2" value="35.331792254459494" />
+      <entry key="H4" value="36.57015061092881" />
+      <entry key="D1" value="37.74665972433955" />
+      <entry key="W1" value="37.96341534382203" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -120,7 +112,14 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "Palma",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -175,6 +174,9 @@
       <option name="selectedOptions">
         <list />
       </option>
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to" type="UnityDevicePlayer" factoryName="UnityAttachToDevicePlayer">
       <method v="2" />
     </configuration>
   </component>
