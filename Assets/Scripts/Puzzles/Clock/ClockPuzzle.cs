@@ -66,9 +66,8 @@ public class ClockPuzzle : MonoBehaviour
     // =========================================
 
     [Header("Screen Fade")]
-
-    [SerializeField] private ScreenFade _screenFade;
-
+    
+    private ScreenFade FadeService => ScreenFade.Instance;
 
     // =========================================
     // SOUND
@@ -288,7 +287,7 @@ public class ClockPuzzle : MonoBehaviour
         if (_clockPanel == null ||
             _hourHand == null ||
             _minuteHand == null ||
-            _screenFade == null)
+            FadeService == null)
         {
             Debug.LogError(
                 "ClockPuzzle has missing references!",
@@ -331,7 +330,7 @@ public class ClockPuzzle : MonoBehaviour
 
         // Переключаем музыку на головоломку.
 
-        WinterMansionAudioManager.Instance?.SetPuzzleActive(true);
+        AudioSystem.Instance?.SetPuzzleActive(true);
 
 
         // Показываем интерфейс часов.
@@ -346,7 +345,7 @@ public class ClockPuzzle : MonoBehaviour
 
         // Затемняем экран.
 
-        _screenFade.FadeIn(() =>
+        FadeService.FadeIn(() =>
         {
             _isTransitioning = false;
         });
@@ -800,9 +799,9 @@ public class ClockPuzzle : MonoBehaviour
         {
             // Сначала пробуем использовать общий AudioManager.
 
-            if (WinterMansionAudioManager.Instance != null)
+            if (AudioSystem.Instance != null)
             {
-                WinterMansionAudioManager.Instance.PlaySfx(
+                AudioSystem.Instance.PlaySfx(
                     _successSound
                 );
             }
@@ -836,7 +835,7 @@ public class ClockPuzzle : MonoBehaviour
 
         // Плавно убираем затемнение и восстанавливаем управление.
 
-        _screenFade.FadeOut(RestoreAfterClosing);
+        FadeService.FadeOut(RestoreAfterClosing);
     }
 
 
@@ -868,7 +867,7 @@ public class ClockPuzzle : MonoBehaviour
         _clockPanel.SetActive(false);
 
 
-        _screenFade.FadeOut(RestoreAfterClosing);
+        FadeService.FadeOut(RestoreAfterClosing);
     }
 
 
@@ -898,7 +897,7 @@ public class ClockPuzzle : MonoBehaviour
         // Возвращаем музыкальную систему
         // к актуальному игровому состоянию.
 
-        WinterMansionAudioManager.Instance?.SetPuzzleActive(false);
+        AudioSystem.Instance?.SetPuzzleActive(false);
 
 
         _isTransitioning = false;

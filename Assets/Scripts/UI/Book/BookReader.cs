@@ -38,8 +38,7 @@ public class BookReader : MonoBehaviour
 
     [Header("Screen Fade")]
     [Tooltip("Тот же ScreenFade, что используют часы (FadeOverlay).")]
-    [SerializeField] private ScreenFade _screenFade;
-
+    private ScreenFade FadeService => ScreenFade.Instance;
 
     [Header("Animation")]
     [SerializeField, Min(0f)] private float _panelFadeDuration = 0.35f;
@@ -150,7 +149,7 @@ public class BookReader : MonoBehaviour
 
 
         if (_pageText == null ||
-            _screenFade == null)
+            FadeService == null)
         {
             Debug.LogError(
                 "BookReader has missing references!",
@@ -206,7 +205,7 @@ public class BookReader : MonoBehaviour
 
         // Затемняем фон и плавно показываем книгу.
 
-        _screenFade.FadeIn();
+        FadeService.FadeIn();
 
         StartPanelFade(1f, () =>
         {
@@ -254,7 +253,7 @@ public class BookReader : MonoBehaviour
         // полного исчезновения затемнения, как у часов.
         // Так Esc не откроет сразу меню паузы.
 
-        _screenFade.FadeOut(RestoreAfterClosing);
+        FadeService.FadeOut(RestoreAfterClosing);
     }
 
 

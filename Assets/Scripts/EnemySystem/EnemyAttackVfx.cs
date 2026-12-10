@@ -30,9 +30,11 @@ public static class EnemyAttackVfx
         CharacterAnimator anim = enemy.GetComponent<CharacterAnimator>();
         if (anim != null)
             anim.PlayCast();
-
-        if (enemy.AttackSound != null && WinterMansionAudioManager.Instance != null)
-            WinterMansionAudioManager.Instance.PlaySfx(enemy.AttackSound);
+        if (enemy.AttackSound != null &&
+            AudioSystem.Instance != null)
+        {
+            AudioSystem.Instance.PlaySfx(enemy.AttackSound);
+        }
 
         if (enemy.ResolvedAttackStyle == EnemyAttackStyle.Ranged)
             yield return RangedAttack(enemy, target, onImpact);

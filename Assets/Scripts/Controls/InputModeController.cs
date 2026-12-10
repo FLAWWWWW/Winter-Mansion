@@ -1,88 +1,242 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-public enum InputMode { Explore, Music, Targeting, Locked }
-
-public class InputModeController : MonoBehaviour
+public enum InputMode
 {
-    public static InputModeController Instance { get; private set; }
+    Explore,
+    Music,
+    Targeting,
+    Locked
+}
+
+
+public class InputModeController : Singleton<InputModeController>
+{
     public InputMode Mode { get; private set; }
-    public event System.Action<InputMode> OnModeChanged;
 
-    private InputActionMap mainMap, musicMap, targetingMap;
+    public event Action<InputMode> OnModeChanged;
 
-    // Ограничение (туториал): в режиме Explore работают только эти действия карты Main.
-    // null — ограничения нет.
+
+    private InputActionMap mainMap;
+    private InputActionMap musicMap;
+    private InputActionMap targetingMap;
+
+
+    // Ограничение доступных действий для туториала.
     private HashSet<string> allowedMainActions;
 
-    public bool IsRestricted => allowedMainActions != null;
+    private CombatManager _combatManager;
 
-    /// <summary>Разрешено ли действие карты Main (например "Interact", "Move").</summary>
+
+    public bool IsRestricted =>
+        allowedMainActions != null;
+
+
     public bool IsActionAllowed(string actionName)
     {
-        return allowedMainActions == null || allowedMainActions.Contains(actionName);
+        return allowedMainActions == null ||
+               allowedMainActions.Contains(actionName);
     }
 
-    /// <summary>Оставить в карте Main только указанные действия.</summary>
-    public void SetRestriction(IEnumerable<string> allowedActions)
-    {
-        allowedMainActions = new HashSet<string>(allowedActions);
-        SetMode(Mode);
-    }
 
-    /// <summary>Снять ограничение — снова работают все действия.</summary>
-    public void ClearRestriction()
+    protected override void Awake()
     {
-        allowedMainActions = null;
-        SetMode(Mode);
-    }
+        base.Awake();
 
-    private void Awake()
-    {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
-        Instance = this;
+        if (Instance != this)
+            return;
 
-        var asset = Resources.Load<InputActionAsset>("InputSystem_Actions");
-        mainMap = asset.FindActionMap("Main");
-        musicMap = asset.FindActionMap("Music");
-        targetingMap = asset.FindActionMap("Target");
+        // InputActionAsset находится в Assets/Resources.
+        InputActionAsset asset =
+            Resources.Load<InputActionAsset>(
+                "InputSystem_Actions"
+            );
+
+        if (asset == null)
+        {
+            Debug.LogError(
+                "InputModeController: InputSystem_Actions not found."
+            );
+
+            return;
+        }
+
+        mainMap = asset.FindActionMap("Main", false);
+        musicMap = asset.FindActionMap("Music", false);
+        targetingMap = asset.FindActionMap("Target", false);
+
+        if (mainMap == null)
+            Debug.LogError("Main Action Map is missing.");
 
         SetMode(InputMode.Explore);
     }
 
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+
     private void Start()
     {
-        // режим следует за боем, сам бой про ввод ничего не знает
-        CombatManager.Instance.OnTurnStarted += c => SetMode(c.isPlayer ? InputMode.Explore : InputMode.Locked);
-        CombatManager.Instance.OnCombatEnded += () => SetMode(InputMode.Explore);
+        BindCombatManager();
     }
+
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+
+        UnbindCombatManager();
+    }
+
+
+    // Вызывается после загрузки каждой новой сцены.
+    private void HandleSceneLoaded(
+        Scene scene,
+        LoadSceneMode mode)
+    {
+        BindCombatManager();
+    }
+
+
+    // =========================================
+    // COMBAT SUBSCRIPTION
+    // =========================================
+
+    private void BindCombatManager()
+    {
+        CombatManager manager = CombatManager.Instance;
+
+        if (manager == _combatManager)
+            return;
+
+        UnbindCombatManager();
+
+        _combatManager = manager;
+
+        if (_combatManager == null)
+            return;
+
+        _combatManager.OnTurnStarted += HandleTurnStarted;
+
+        _combatManager.OnCombatEnded += HandleCombatEnded;
+    }
+
+
+    private void UnbindCombatManager()
+    {
+        if (_combatManager == null)
+            return;
+
+        _combatManager.OnTurnStarted -= HandleTurnStarted;
+
+        _combatManager.OnCombatEnded -= HandleCombatEnded;
+
+        _combatManager = null;
+    }
+
+
+    private void HandleTurnStarted(Combatant combatant)
+    {
+        SetMode(
+            combatant.isPlayer
+                ? InputMode.Explore
+                : InputMode.Locked
+        );
+    }
+
+
+    private void HandleCombatEnded()
+    {
+        SetMode(InputMode.Explore);
+    }
+
+
+    // =========================================
+    // ACTION RESTRICTIONS
+    // =========================================
+
+    public void SetRestriction(
+        IEnumerable<string> allowedActions)
+    {
+        if (allowedActions == null)
+        {
+            ClearRestriction();
+            return;
+        }
+
+        allowedMainActions =
+            new HashSet<string>(allowedActions);
+
+        SetMode(Mode);
+    }
+
+
+    public void ClearRestriction()
+    {
+        allowedMainActions = null;
+
+        SetMode(Mode);
+    }
+
+
+    // =========================================
+    // INPUT MODE
+    // =========================================
 
     public void SetMode(InputMode mode)
     {
         Mode = mode;
 
-        mainMap.Disable();
-        musicMap.Disable();
-        targetingMap.Disable();
+        mainMap?.Disable();
+        musicMap?.Disable();
+        targetingMap?.Disable();
 
         switch (mode)
         {
-            case InputMode.Explore:   EnableMainMap(); break;
-            case InputMode.Music:     musicMap.Enable(); break;
-            case InputMode.Targeting: targetingMap?.Enable(); break;
-            case InputMode.Locked:    break; // ничего не включено
+            case InputMode.Explore:
+
+                EnableMainMap();
+
+                break;
+
+            case InputMode.Music:
+
+                musicMap?.Enable();
+
+                break;
+
+            case InputMode.Targeting:
+
+                targetingMap?.Enable();
+
+                break;
+
+            case InputMode.Locked:
+
+                // Все карты управления выключены.
+
+                break;
         }
-        
 
         OnModeChanged?.Invoke(mode);
     }
 
+
     private void EnableMainMap()
     {
+        if (mainMap == null)
+            return;
+
         mainMap.Enable();
 
-        if (allowedMainActions == null) return;
+        if (allowedMainActions == null)
+            return;
 
         foreach (InputAction action in mainMap.actions)
         {

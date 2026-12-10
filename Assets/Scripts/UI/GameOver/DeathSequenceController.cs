@@ -286,7 +286,7 @@ public class DeathSequenceController : MonoBehaviour
         // Это предотвращает включение Exploration Music
         // после завершения боя.
 
-        WinterMansionAudioManager.Instance?.BeginDeathAudio();
+        AudioSystem.Instance?.BeginDeathAudio();
 
         if (InputModeController.Instance != null)
         {
@@ -438,8 +438,8 @@ public class DeathSequenceController : MonoBehaviour
             return;
         }
 
-        WinterMansionAudioManager audio =
-            WinterMansionAudioManager.Instance;
+        AudioSystem audio =
+            AudioSystem.Instance;
 
         bool muted = audio != null && audio.IsMuted;
 

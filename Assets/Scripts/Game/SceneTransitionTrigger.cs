@@ -1,5 +1,4 @@
 using System.Collections;
-using UI.MainMenuUi;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,11 +21,10 @@ public class SceneTransitionTrigger : MonoBehaviour
     [SerializeField] private string _sceneName = "Level_2";
 
     [Header("Fade")]
-    [Tooltip("Чёрный экран (UI/Canvas/Blackout).")]
-    [SerializeField] private Blackout _blackout;
+    //[Tooltip("Чёрный экран (UI/Canvas/Blackout).")]
 
     [Header("Trigger")]
-    [Tooltip("Работает сразу со старта. Выключи, если дыру открывает люк (ChestSlide → On Opened → Arm).")]
+    //[Tooltip("Работает сразу со старта. Выключи, если дыру открывает люк (ChestSlide → On Opened → Arm).")]
     [SerializeField] private bool _armedOnStart;
     [Tooltip("Высота зоны срабатывания над дырой (м) — чтобы игрок точно в неё попал.")]
     [SerializeField, Min(0.1f)] private float _triggerHeight = 1.5f;
@@ -82,65 +80,42 @@ public class SceneTransitionTrigger : MonoBehaviour
     {
         _transitioning = true;
 
-        // Игрок больше не управляет персонажем.
-        InputModeController.Instance?.SetMode(InputMode.Locked);
-
-        AsyncOperation load = SceneManager.LoadSceneAsync(_sceneName);
-
-        if (load == null)
+        if (!Application.CanStreamedLevelBeLoaded(_sceneName))
         {
-            Debug.LogError($"Scene '{_sceneName}' can't be loaded. Is it in File → Build Settings?", this);
+            Debug.LogError(
+                $"Scene '{_sceneName}' is missing from Build Settings.",
+                this
+            );
+
             _transitioning = false;
-            InputModeController.Instance?.SetMode(InputMode.Explore);
+
             yield break;
         }
 
-        // Сцена грузится в фоне, но не включается, пока мы не разрешим.
-        load.allowSceneActivation = false;
-
-        bool loaded = false;
-        bool faded = false;
-
-        StartCoroutine(Run(WaitLoad(load), () => loaded = true));
-        StartCoroutine(Run(FadeToBlack(), () => faded = true));
-
-        // Ждём ОБА: и загрузку, и затемнение.
-        while (!loaded || !faded)
-            yield return null;
-
-        Time.timeScale = 1f;
-        load.allowSceneActivation = true;
-    }
-
-    private static IEnumerator WaitLoad(AsyncOperation load)
-    {
-        // При allowSceneActivation = false прогресс останавливается на 0.9.
-        while (load.progress < 0.9f)
-            yield return null;
-    }
-
-    private IEnumerator FadeToBlack()
-    {
-        if (_blackout == null)
+        if (SceneLoader.Instance == null)
         {
-            Debug.LogWarning("SceneTransitionTrigger: Blackout is not assigned — switching without fade.", this);
+            Debug.LogError(
+                "SceneLoader was not found.",
+                this
+            );
+
+            _transitioning = false;
+
             yield break;
         }
 
-        // Blackout в сцене может быть выключен — включаем и кладём поверх всего UI.
-        _blackout.gameObject.SetActive(true);
-        _blackout.transform.SetAsLastSibling();
-        _blackout.ResetAlpha();
+        // Блокируем управление.
+        InputModeController.Instance?.SetMode(
+            InputMode.Locked
+        );
 
-        yield return _blackout.FadeIn();
+        // Запускаем переход на постоянном SceneLoader.
+        SceneLoader.Instance.LoadScene(_sceneName);
+
+        yield break;
     }
-
-    private static IEnumerator Run(IEnumerator routine, System.Action onDone)
-    {
-        yield return routine;
-        onDone();
-    }
-
+    
+    
 
     // =========================================
     // TRIGGER SETUP
