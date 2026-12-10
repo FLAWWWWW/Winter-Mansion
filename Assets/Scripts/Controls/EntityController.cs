@@ -76,4 +76,12 @@ public abstract class EntityController : MonoBehaviour, IHealth, IStats
     {
         return characterSheet.dexterity;
     }
+
+    /// <summary>Задать максимум здоровья (и вылечить до него). Например, слабые враги из улья.</summary>
+    public void OverrideMaxHealth(int maxHP)
+    {
+        _maxHP = Mathf.Max(1, maxHP);
+        _currentHP = _maxHP;
+        NotifyHealthChanged();
+    }
 }
