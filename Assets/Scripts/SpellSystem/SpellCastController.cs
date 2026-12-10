@@ -33,7 +33,14 @@ public class SpellCastController : MonoBehaviour
 
     private Combatant myTurn;
     private SpellData pendingSpell;
+    
+    //Состояние курсора смотрим до выбора цели. Чтобы узнать какой курсор. Блпабала
+    private CursorLockMode previousCursorLockState;
 
+    private bool previousCursorVisible;
+    //Проверяем тут , есть ли вообще курсор у нас для прицеливания.
+    private bool cursorUnlockedForTargeting;
+    
     [SerializeField] private float waitTime = 0.6f;
     private Coroutine recoverRoutine;
 
@@ -66,6 +73,7 @@ public class SpellCastController : MonoBehaviour
 
         pendingSpell = null;
         spellTargeting.EndTargeting();
+        RestoreCursorAfterTargeting();
     }
 
     void Awake()
@@ -76,6 +84,7 @@ public class SpellCastController : MonoBehaviour
 
         spellTargeting.OnTargetConfirmed += (targetInfo) =>
         {
+            RestoreCursorAfterTargeting();
             if (pendingSpell == null) return;
             SpellPoop.Cast(pendingSpell, GetComponent<EntityController>(), targetInfo);
             if (myTurn != null) myTurn.UseAction();
@@ -85,6 +94,7 @@ public class SpellCastController : MonoBehaviour
         };
         spellTargeting.OnTargetCancelled += () =>
         {
+            RestoreCursorAfterTargeting();
             pendingSpell = null;
             OnSpellFailed?.Invoke();
         };
@@ -187,7 +197,34 @@ public class SpellCastController : MonoBehaviour
     }
 
     // ---------- РЕЗУЛЬТАТ КОМБИНАЦИИ ----------
+    private void ShowCursorForTargeting()
+    {
+        if (cursorUnlockedForTargeting)
+            return;
 
+        // Сохраняем предыдущее состояние.
+        previousCursorLockState = Cursor.lockState;
+        previousCursorVisible = Cursor.visible;
+
+        cursorUnlockedForTargeting = true;
+
+        // Показываем курсор.
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+
+    private void RestoreCursorAfterTargeting()
+    {
+        if (!cursorUnlockedForTargeting)
+            return;
+
+        // Возвращаем предыдущее состояние.
+        Cursor.lockState = previousCursorLockState;
+        Cursor.visible = previousCursorVisible;
+
+        cursorUnlockedForTargeting = false;
+    }
     private void HandleSpellReady(List<Direction> sequence)
     {
         arrowsUI.ForceFinishFade();
@@ -227,6 +264,7 @@ public class SpellCastController : MonoBehaviour
                   || result.scopeType == ScopeType.Cone)
             {
                 pendingSpell = result;
+                ShowCursorForTargeting();
                 spellTargeting.StartTargeting(result, GetComponent<EntityController>());
             }
         }

@@ -277,7 +277,9 @@ public class WinterMansionMenuController : MonoBehaviour
         _menuGroup.blocksRaycasts = false;
 
         ClearEventSystemSelection();
-
+        
+        SetEventSystemNavigation(false);
+        
         AudioSystem.Instance?.SetMenuActive(false);
 
         // Контроллер находится в Boot и не уничтожится
@@ -388,6 +390,8 @@ public class WinterMansionMenuController : MonoBehaviour
 
         MenuBracketButton.UseNavigationMode();
 
+        SetEventSystemNavigation(true);
+        
         ShowPausePage();
 
         UpdateRestartLabel();
@@ -503,6 +507,8 @@ public class WinterMansionMenuController : MonoBehaviour
         _menuGroup.blocksRaycasts = true;
 
         ShowTitlePage();
+        
+        SetEventSystemNavigation(true);
 
         Time.timeScale = 0f;
 
@@ -756,7 +762,20 @@ public class WinterMansionMenuController : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
     }
+    private void SetEventSystemNavigation(bool enabled)
+    {
+        EventSystem eventSystem = EventSystem.current;
 
+        if (eventSystem == null)
+            return;
+
+        eventSystem.sendNavigationEvents = enabled;
+
+        if (!enabled)
+        {
+            eventSystem.SetSelectedGameObject(null);
+        }
+    }
 
     private static void ResetBracketVisuals(GameObject page)
     {
@@ -844,7 +863,8 @@ public class WinterMansionMenuController : MonoBehaviour
 
 
         _menuRoot.SetActive(false);
-
+        
+        SetEventSystemNavigation(false);
 
         // Восстанавливаем время.
 
