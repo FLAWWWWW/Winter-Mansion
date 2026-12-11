@@ -72,9 +72,6 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private float _savedTimeScale = 1f;
 
-    private CursorLockMode _savedCursorLock;
-    private bool _savedCursorVisible;
-
     private InputMode _savedInputMode = InputMode.Explore;
 
     
@@ -124,8 +121,6 @@ public class WinterMansionMenuController : MonoBehaviour
         }
         _menuRoot.SetActive(true);
 
-        _savedCursorLock = Cursor.lockState;
-        _savedCursorVisible = Cursor.visible;
         _savedTimeScale = Time.timeScale;
         
         _menuGroup.alpha = 1f;
@@ -298,9 +293,6 @@ public class WinterMansionMenuController : MonoBehaviour
 
         SetInputMode(InputMode.Explore);
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
         yield return FadeFromBlack();
 
         _transitioning = false;
@@ -345,9 +337,6 @@ public class WinterMansionMenuController : MonoBehaviour
         // Сохраняем состояние игры.
 
         _savedTimeScale = Time.timeScale;
-
-        _savedCursorLock = Cursor.lockState;
-        _savedCursorVisible = Cursor.visible;
 
         _savedInputMode =
             InputModeController.Instance != null
@@ -839,10 +828,6 @@ public class WinterMansionMenuController : MonoBehaviour
         SetInputMode(InputMode.Explore);
 
 
-        Cursor.lockState = _savedCursorLock;
-        Cursor.visible = _savedCursorVisible;
-
-
         _gameStarted = true;
         _paused = false;
 
@@ -874,11 +859,6 @@ public class WinterMansionMenuController : MonoBehaviour
         // Восстанавливаем предыдущий режим управления.
 
         SetInputMode(_savedInputMode);
-
-
-        Cursor.lockState = _savedCursorLock;
-        Cursor.visible = _savedCursorVisible;
-
 
         _paused = false;
 

@@ -298,8 +298,6 @@ public class DeathSequenceController : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = false;
 
         _initialListenerVolume = AudioListener.volume;
 
@@ -506,8 +504,6 @@ public class DeathSequenceController : MonoBehaviour
                 "Game Over UI references are missing!",
                 this
             );
-
-            Cursor.visible = true;
             return;
         }
 
@@ -532,9 +528,6 @@ public class DeathSequenceController : MonoBehaviour
         {
             _blackFadeGroup.blocksRaycasts = false;
         }
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
 
         StartCoroutine(FadeInGameOverUI());
     }
@@ -757,10 +750,7 @@ public class DeathSequenceController : MonoBehaviour
         {
             InputModeController.Instance.SetMode(InputMode.Explore);
         }
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
+        
         RestartedAfterDeath = true;
         LevelRestartFlags.PrepareRestart();
 
@@ -797,9 +787,7 @@ public class DeathSequenceController : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
+        
         Application.Quit();
 
 #if UNITY_EDITOR

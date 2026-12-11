@@ -150,10 +150,6 @@ public class ClockPuzzle : MonoBehaviour
 
     private InputMode _previousInputMode;
 
-    private CursorLockMode _previousLockState;
-
-    private bool _previousCursorVisibility;
-
 
     // =========================================
     // INITIALIZATION
@@ -314,18 +310,7 @@ public class ClockPuzzle : MonoBehaviour
                 InputMode.Locked
             );
         }
-
-
-        // Сохраняем состояние курсора.
-
-        _previousLockState = Cursor.lockState;
-
-        _previousCursorVisibility = Cursor.visible;
-
-
-        Cursor.lockState = CursorLockMode.None;
-
-        Cursor.visible = true;
+        
 
 
         // Переключаем музыку на головоломку.
@@ -876,14 +861,7 @@ public class ClockPuzzle : MonoBehaviour
     // =========================================
 
     private void RestoreAfterClosing()
-    {
-        // Восстанавливаем курсор.
-
-        Cursor.lockState = _previousLockState;
-
-        Cursor.visible = _previousCursorVisibility;
-
-
+    { 
         // Восстанавливаем предыдущий режим управления.
 
         if (InputModeController.Instance != null)

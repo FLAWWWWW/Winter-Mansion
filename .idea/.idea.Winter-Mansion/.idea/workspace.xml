@@ -7,7 +7,16 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="" />
+    <list default="true" id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Level_1.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Level_1.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Puzzles/Clock/ClockPuzzle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Puzzles/Clock/ClockPuzzle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SpellSystem/SpellCastController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SpellSystem/SpellCastController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Book/BookReader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Book/BookReader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/GameOver/DeathSequenceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/GameOver/DeathSequenceController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenuUi/WinterMansionMenuController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/MainMenuUi/WinterMansionMenuController.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,62 +41,65 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6752031199606985" />
-      <entry key="MS500" value="2.5861126312073752" />
-      <entry key="S2" value="2.8860185428956977" />
-      <entry key="S5" value="2.9534915586193513" />
-      <entry key="S10" value="2.9766000422433367" />
-      <entry key="S30" value="3.0136293798769493" />
-      <entry key="S60" value="3.1425945675340574" />
-      <entry key="M2" value="3.3808205320111457" />
-      <entry key="M5" value="3.814579851664763" />
-      <entry key="M10" value="7.841827594911704" />
-      <entry key="M15" value="16.579362231570737" />
-      <entry key="M30" value="44.62851717593894" />
-      <entry key="H1" value="77.40812124072552" />
-      <entry key="H2" value="103.00335914530851" />
-      <entry key="H4" value="119.118889378159" />
-      <entry key="D1" value="134.63992964691232" />
-      <entry key="W1" value="137.5144636361013" />
+      <entry key="MS100" value="3.338157213182171E-41" />
+      <entry key="MS500" value="8.497557475433952E-9" />
+      <entry key="S2" value="0.031681752561301985" />
+      <entry key="S5" value="1.1976131290026555" />
+      <entry key="S10" value="5.089032390254163" />
+      <entry key="S30" value="20.360148613607237" />
+      <entry key="S60" value="34.35667930652355" />
+      <entry key="M2" value="46.90366244680918" />
+      <entry key="M5" value="57.81799893456968" />
+      <entry key="M10" value="65.56140129380707" />
+      <entry key="M15" value="75.15656015147124" />
+      <entry key="M30" value="103.98823618164438" />
+      <entry key="H1" value="137.74749686480388" />
+      <entry key="H2" value="164.3429270935906" />
+      <entry key="H4" value="181.18438695800234" />
+      <entry key="D1" value="197.46740174078792" />
+      <entry key="W1" value="200.4893723704735" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="6.16409059418751E-85" />
-      <entry key="MS500" value="1.4387117900082986E-17" />
-      <entry key="S2" value="6.16314253832244E-5" />
-      <entry key="S5" value="0.021849650280863376" />
-      <entry key="S10" value="0.1825252426232173" />
-      <entry key="S30" value="1.096066983875633" />
-      <entry key="S60" value="1.989520212776853" />
-      <entry key="M2" value="2.7819975233483807" />
-      <entry key="M5" value="3.453342226517432" />
-      <entry key="M10" value="4.0319095730800925" />
-      <entry key="M15" value="5.047731235390257" />
-      <entry key="M30" value="8.833260193234729" />
-      <entry key="H1" value="13.973705422191884" />
-      <entry key="H2" value="18.408753161584922" />
-      <entry key="H4" value="21.371273548155397" />
-      <entry key="D1" value="24.34208734647033" />
-      <entry key="W1" value="24.90460963573664" />
+      <entry key="MS100" value="1.0000000004001028" />
+      <entry key="MS500" value="1.0163851784533733" />
+      <entry key="S2" value="1.6996419989955611" />
+      <entry key="S5" value="3.000008981170104" />
+      <entry key="S10" value="4.233098191607185" />
+      <entry key="S30" value="6.877182736346935" />
+      <entry key="S60" value="9.22323819421838" />
+      <entry key="M2" value="11.758897109603685" />
+      <entry key="M5" value="14.39483615547095" />
+      <entry key="M10" value="15.860541391188379" />
+      <entry key="M15" value="17.153187932561497" />
+      <entry key="M30" value="21.189416836299767" />
+      <entry key="H1" value="26.519445814024692" />
+      <entry key="H2" value="31.124409094932677" />
+      <entry key="H4" value="34.209952666885194" />
+      <entry key="D1" value="37.311995176701046" />
+      <entry key="W1" value="37.90022397506546" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3316850333868868" />
-      <entry key="MS500" value="2.4127662699463683" />
-      <entry key="S2" value="2.831860609671921" />
-      <entry key="S5" value="2.9487392811538" />
-      <entry key="S10" value="3.1294958904837267" />
-      <entry key="S30" value="4.066384692244985" />
-      <entry key="S60" value="5.0938345181144955" />
-      <entry key="M2" value="6.136250888254019" />
-      <entry key="M5" value="7.2547078458208585" />
-      <entry key="M10" value="11.865087526198321" />
-      <entry key="M15" value="21.618498027944796" />
-      <entry key="M30" value="53.4523913766997" />
-      <entry key="H1" value="91.37381216725474" />
-      <entry key="H2" value="121.4067035844043" />
-      <entry key="H4" value="140.4869956897997" />
-      <entry key="D1" value="158.98141228292855" />
-      <entry key="W1" value="162.41898481338063" />
+      <entry key="MS100" value="1.2480195656233888E-5" />
+      <entry key="MS500" value="0.10907588751651034" />
+      <entry key="S2" value="1.0714309062431848" />
+      <entry key="S5" value="3.6117614814041756" />
+      <entry key="S10" value="8.787839656813142" />
+      <entry key="S30" value="26.79607513031073" />
+      <entry key="S60" value="43.23622904341435" />
+      <entry key="M2" value="58.431528062141396" />
+      <entry key="M5" value="72.0984719523443" />
+      <entry key="M10" value="81.35878795874464" />
+      <entry key="M15" value="92.26402376439361" />
+      <entry key="M30" value="125.14933581364399" />
+      <entry key="H1" value="164.2493246086187" />
+      <entry key="H2" value="195.4570665168207" />
+      <entry key="H4" value="215.38872107218853" />
+      <entry key="D1" value="234.7783800109955" />
+      <entry key="W1" value="238.38944890083783" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
