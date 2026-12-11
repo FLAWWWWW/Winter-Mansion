@@ -381,7 +381,7 @@ RectTransform:
   m_Father: {fileID: 1465901715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -589,13 +589,14 @@ GameObject:
   - component: {fileID: 92957196}
   - component: {fileID: 92957198}
   - component: {fileID: 92957197}
+  - component: {fileID: 92957199}
   m_Layer: 0
   m_Name: OptionPage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &92957196
 RectTransform:
   m_ObjectHideFlags: 0
@@ -664,6 +665,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 92957195}
   m_CullTransparentMesh: 1
+--- !u!114 &92957199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92957195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8f8ad9594d796499df961d28a60290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsPanel
+  _pageRoot: {fileID: 92957195}
+  _backButton: {fileID: 926521996}
+  _masterVolumeSlider: {fileID: 1625198673}
+  _musicVolumeSlider: {fileID: 369335687}
+  _sfxVolumeSlider: {fileID: 2112677975}
+  _muteAllToggle: {fileID: 1225537274}
 --- !u!1 &241175936
 GameObject:
   m_ObjectHideFlags: 0
@@ -879,7 +898,7 @@ RectTransform:
   m_Father: {fileID: 995339413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -930,13 +949,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 328106490}
+  - component: {fileID: 328106491}
   m_Layer: 0
   m_Name: PausePage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &328106490
 RectTransform:
   m_ObjectHideFlags: 0
@@ -958,6 +978,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &328106491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328106489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac5158b4d771b154c931e23bddfa2ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  _pageRoot: {fileID: 328106489}
+  _firstButton: {fileID: 1325935154}
+  _restartButtonLabel: {fileID: 392633311}
+  _restartGameText: Restart
+  _restartTutorialText: Restart Tutorial
 --- !u!1 &352500223
 GameObject:
   m_ObjectHideFlags: 0
@@ -1562,7 +1599,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396, y: -200}
+  m_AnchoredPosition: {x: 502, y: -200}
   m_SizeDelta: {x: 560, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &474595888
@@ -1651,7 +1688,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -347.7002, w: 0}
+  m_margin: {x: -31.90915, y: 0, z: -400.67834, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5424,8 +5461,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 516186172}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5500,7 +5537,7 @@ RectTransform:
   m_Father: {fileID: 712899103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5799,8 +5836,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1655934847}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7201,6 +7238,7 @@ GameObject:
   - component: {fileID: 1717860078}
   - component: {fileID: 1717860080}
   - component: {fileID: 1717860079}
+  - component: {fileID: 1717860081}
   m_Layer: 0
   m_Name: TitlePage
   m_TagString: Untagged
@@ -7267,6 +7305,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1717860077}
   m_CullTransparentMesh: 1
+--- !u!114 &1717860081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717860077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3caa5c89da2db894b9ef820ba80a5d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleScreen
+  _pageRoot: {fileID: 1717860077}
+  _firstButton: {fileID: 1604687371}
 --- !u!1 &1757454559
 GameObject:
   m_ObjectHideFlags: 0
@@ -8691,8 +8743,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1621016674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9651,9 +9703,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WinterMansionMenuController
   _menuRoot: {fileID: 1465251327}
   _menuGroup: {fileID: 1465251329}
-  _titlePage: {fileID: 1717860077}
-  _pausePage: {fileID: 328106489}
-  _optionsPage: {fileID: 92957195}
+  _titleScreen: {fileID: 1717860081}
+  _pauseMenu: {fileID: 328106491}
+  _optionsPanel: {fileID: 92957199}
   _firstTitleButton: {fileID: 1604687371}
   _firstPauseButton: {fileID: 1325935154}
   _optionsBackButton: {fileID: 926521996}
@@ -9663,13 +9715,8 @@ MonoBehaviour:
   _muteAllToggle: {fileID: 1225537274}
   _statusText: {fileID: 500795639}
   _fadeDuration: 0.35
-  _blackout: {fileID: 2129388438}
-  _screenFade: {fileID: 1595951320}
   _gameStarted: 0
   _tutorial: {fileID: 0}
-  _restartButtonLabel: {fileID: 0}
-  _restartGameText: Restart
-  _restartTutorialText: Restart Tutorial
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
