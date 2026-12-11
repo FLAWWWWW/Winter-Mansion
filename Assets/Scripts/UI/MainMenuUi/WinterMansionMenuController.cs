@@ -2,7 +2,6 @@
 using System;
 using System.Collections;
 using TMPro;
-using UI.MainMenuUi;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
