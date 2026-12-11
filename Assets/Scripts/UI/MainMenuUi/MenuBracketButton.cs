@@ -19,6 +19,11 @@ public class MenuBracketButton : MonoBehaviour,
     [SerializeField] private Color _selectedColor = new Color(0.96f, 0.89f, 0.75f, 1f);
     [SerializeField] private Color _bracketColor = new Color(0.91f, 0.83f, 0.68f, 1f);
 
+    [Header("Button Image")]
+    [Tooltip("Make the button Image an invisible hit area (for text buttons with brackets). " +
+             "Ignored when Label is not assigned — then the Image stays visible.")]
+    [SerializeField] private bool _hideButtonImage = true;
+
     [Header("Animation")]
     [SerializeField, Min(0.1f)] private float _fadeSpeed = 10f;
     [SerializeField] private float _bracketTravel = 10f;
@@ -77,16 +82,24 @@ public class MenuBracketButton : MonoBehaviour,
             _label.color = _normalColor;
         }
 
-        // The transparent button Image receives the raycast.
-        Button button = GetComponent<Button>();
-        button.transition = Selectable.Transition.None;
+        // Text-style button (label + brackets): the Image is only an invisible hit area.
+        // Image-style button (no label assigned): keep the Image visible,
+        // otherwise the whole button becomes transparent.
+        bool textStyle = _hideButtonImage && _label != null;
 
+        Button button = GetComponent<Button>();
         Image image = GetComponent<Image>();
-        if (image != null)
+
+        if (textStyle)
         {
-            image.color = new Color(1f, 1f, 1f, 0f);
-            image.raycastTarget = true;
-            button.targetGraphic = image;
+            button.transition = Selectable.Transition.None;
+
+            if (image != null)
+            {
+                image.color = new Color(1f, 1f, 1f, 0f);
+                image.raycastTarget = true;
+                button.targetGraphic = image;
+            }
         }
     }
 

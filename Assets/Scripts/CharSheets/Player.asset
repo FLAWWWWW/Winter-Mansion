@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e90adc2a5fed7f24aa59e9f5d4fdd2b2, type: 3}
   m_Name: Player
   m_EditorClassIdentifier: Assembly-CSharp::CharSheet
+  <CharSheetTexture>k__BackingField: {fileID: 2800000, guid: f28cfc34263a3284db9ebd22a9b516fb, type: 3}
   characterName: Sarah
   maxHP: 20
   currentHP: 20

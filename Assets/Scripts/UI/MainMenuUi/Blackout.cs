@@ -30,7 +30,7 @@ namespace UI.MainMenuUi
             float elapsed = 0f;
             while (elapsed < _duration)
             {
-                elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 10f);
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 24f);
                 Group.alpha = Mathf.Lerp(from, to, elapsed / _duration);
                 Debug.Log(Group.alpha);
                 yield return null;

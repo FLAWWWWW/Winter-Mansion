@@ -21,6 +21,12 @@ public class CameraFollow : MonoBehaviour
         lastTargetPos = target.position;
     }
 
+    [Tooltip("Сколько секунд без движения, прежде чем камера перестанет «заглядывать вперёд».")]
+    [SerializeField] private float lookAheadHoldTime = 0.15f;
+
+    private Vector3 desiredLook;
+    private float idleTime;
+
     private void LateUpdate()
     {
         if (target == null) return;
@@ -29,7 +35,20 @@ public class CameraFollow : MonoBehaviour
         move.y = 0f;
         lastTargetPos = target.position;
 
-        Vector3 desiredLook = move.sqrMagnitude > 0.0001f ? move.normalized * lookAhead : Vector3.zero;
+        // Не сбрасываем направление в ноль на кадрах, где цель случайно не сдвинулась
+        // (физика обновляется реже, чем рисуются кадры) — иначе камера дёргается.
+        if (move.sqrMagnitude > 0.000001f)
+        {
+            desiredLook = move.normalized * lookAhead;
+            idleTime = 0f;
+        }
+        else
+        {
+            idleTime += Time.deltaTime;
+            if (idleTime >= lookAheadHoldTime)
+                desiredLook = Vector3.zero;
+        }
+
         currentLookAhead = Vector3.SmoothDamp(currentLookAhead, desiredLook, ref lookAheadVelocity, lookAheadSmooth);
 
         Vector3 desiredPos = target.position + offset + currentLookAhead;

@@ -18,6 +18,10 @@ public class PlayerController : EntityController
     {
         base.Awake();
         rb = GetComponent<Rigidbody>();
+
+        // Движение идёт в FixedUpdate (50 раз/с), а камера и анимация — каждый кадр.
+        // Без интерполяции позиция меняется «ступеньками» и картинка дёргается.
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
         var asset = Resources.Load<InputActionAsset>("InputSystem_Actions");
 
         action_map_main = asset.FindActionMap("Main");
@@ -53,11 +57,23 @@ public class PlayerController : EntityController
         {
             distance = Mathf.Min(distance, myTurn.remainingMovement);   // не дальше остатка
             if (distance <= 0f) return;
-            myTurn.UseMovement(distance);
         }
 
         Vector3 dir = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
-        rb.MovePosition(rb.position + dir * distance);
+
+        // Не даём выйти за пределы карты (границы NavMesh).
+        Vector3 target = NavMeshBounds.ClampMove(rb.position, rb.position + dir * distance);
+
+        if (CombatManager.combatActive)
+        {
+            // Списываем реально пройденное (у края карты — меньше).
+            Vector3 moved = target - rb.position;
+            moved.y = 0f;
+            if (moved.sqrMagnitude > 0f)
+                myTurn.UseMovement(moved.magnitude);
+        }
+
+        rb.MovePosition(target);
     }
 
     private bool CanMove()

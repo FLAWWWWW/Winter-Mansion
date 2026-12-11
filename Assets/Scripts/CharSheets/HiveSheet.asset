@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e90adc2a5fed7f24aa59e9f5d4fdd2b2, type: 3}
+  m_Name: HiveSheet
+  m_EditorClassIdentifier: Assembly-CSharp::CharSheet
+  <CharSheetTexture>k__BackingField: {fileID: 2800000, guid: c3e44257342b5b34a8ac9829e7b7eb28, type: 3}
+  characterName: Hive
+  maxHP: 30
+  currentHP: 30
+  strength: 0
+  dexterity: 0
+  constitution: 0
+  intelligence: 0
+  wisdom: 0
+  charisma: 0

@@ -26,8 +26,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
 
     // =========================================
-    // DEFAULT BUTTON SELECTION
-    // =========================================
+    // DEFAULT BUTTON SELECTIONSt
 
     [Header("Default Selection")]
 
@@ -62,10 +61,10 @@ public class WinterMansionMenuController : MonoBehaviour
     // TRANSITION
     // =========================================
 
-    [Header("Transition")]
+    [Header("Transition")] [SerializeField]
+    private float _fadeDuration = 0.35f;
     [SerializeField] private Blackout _blackout;
     [SerializeField] private ScreenFade _screenFade;
-    [SerializeField] private float _fadeDuration = 0.35f;
     
     // =========================================
     // GAME STATE
@@ -86,6 +85,19 @@ public class WinterMansionMenuController : MonoBehaviour
     private bool _transitioning;
 
     private bool _optionsOpenedFromPause;
+
+
+    // =========================================
+    // RESTART (TUTORIAL / GAME)
+    // =========================================
+
+    [Header("Restart")]
+    [Tooltip("Туториал уровня (если есть). Пусто — ищется на сцене автоматически.")]
+    [SerializeField] private TutorialController _tutorial;
+    [Tooltip("Текст на кнопке Restart в меню паузы (необязательно).")]
+    [SerializeField] private TMP_Text _restartButtonLabel;
+    [SerializeField] private string _restartGameText = "Restart";
+    [SerializeField] private string _restartTutorialText = "Restart Tutorial";
 
     private static bool _restartIntoGameplay;
 
@@ -110,6 +122,7 @@ public class WinterMansionMenuController : MonoBehaviour
             enabled = false;
             yield break;
         }
+        _menuRoot.SetActive(true);
 
         _savedCursorLock = Cursor.lockState;
         _savedCursorVisible = Cursor.visible;
@@ -138,7 +151,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
             SetInputMode(InputMode.Explore);
 
-            WinterMansionAudioManager.Instance?.SetMenuActive(false);
+            AudioSystem.Instance?.SetMenuActive(false);
 
             yield break;
         }
@@ -153,7 +166,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        WinterMansionAudioManager.Instance?.SetMenuActive(true);
+        AudioSystem.Instance?.SetMenuActive(true);
 
 
         // Ждём завершения Start других игровых систем.
@@ -242,24 +255,55 @@ public class WinterMansionMenuController : MonoBehaviour
 
     public IEnumerator NewGameStart()
     {
+        if (_transitioning)
+            yield break;
+
+        if (!Application.CanStreamedLevelBeLoaded("Level_1"))
+        {
+            Debug.LogError("Level_1 is missing from Build Settings.");
+            yield break;
+        }
+
+        if (SceneLoader.Instance == null ||
+            SceneLoader.Instance.IsLoading)
+        {
+            Debug.LogError("SceneLoader is unavailable or busy.");
+            yield break;
+        }
+
         _transitioning = true;
 
-        var op = SceneManager.LoadSceneAsync(1);
-        
-        var coroutine1 = StartCoroutine(WaitLoad(op));
-        var coroutine2 = StartCoroutine(_blackout.FadeIn());
+        _menuGroup.interactable = false;
+        _menuGroup.blocksRaycasts = false;
 
-        op!.allowSceneActivation = false;
+        ClearEventSystemSelection();
         
-        Debug.Log("Loading New Scene");
+        SetEventSystemNavigation(false);
         
-        yield return coroutine1;
-        yield return coroutine2;
-        
-        op!.allowSceneActivation = true;
+        AudioSystem.Instance?.SetMenuActive(false);
+
+        // Контроллер находится в Boot и не уничтожится
+        // при загрузке новой сцены.
+        yield return SceneLoader.Instance.LoadSceneRoutine(
+            "Level_1",
+            false
+        );
+
+        _gameStarted = true;
+        _paused = false;
+
+        _menuRoot.SetActive(false);
+
+        Time.timeScale = 1f;
+
+        SetInputMode(InputMode.Explore);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        yield return FadeFromBlack();
+
         _transitioning = false;
-
-        yield return op;
     }
 
     private IEnumerator WaitLoad(AsyncOperation op)
@@ -338,7 +382,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
         // Переключаем музыку на Menu.
 
-        WinterMansionAudioManager.Instance?.SetMenuActive(true);
+        AudioSystem.Instance?.SetMenuActive(true);
 
 
         // Escape был нажат с клавиатуры,
@@ -346,7 +390,11 @@ public class WinterMansionMenuController : MonoBehaviour
 
         MenuBracketButton.UseNavigationMode();
 
+        SetEventSystemNavigation(true);
+        
         ShowPausePage();
+
+        UpdateRestartLabel();
 
         StartCoroutine(FadeAndEnable(1f));
     }
@@ -373,7 +421,47 @@ public class WinterMansionMenuController : MonoBehaviour
         if (!_paused && !restartingAfterDeath)
             return;
 
+        // Идёт туториал — перезапускаем только его, без перезагрузки уровня.
+        TutorialController tutorial = GetTutorial();
+
+        if (!restartingAfterDeath && tutorial != null && tutorial.IsRunning)
+        {
+            StartCoroutine(RestartTutorialRoutine(tutorial));
+            return;
+        }
+
         StartCoroutine(ReloadCurrentScene(true));
+    }
+
+
+    private IEnumerator RestartTutorialRoutine(TutorialController tutorial)
+    {
+        // Закрываем паузу как при Resume, затем перезапускаем туториал.
+        yield return LeaveMenuToGameplay();
+
+        tutorial.RestartTutorial();
+    }
+
+
+    private TutorialController GetTutorial()
+    {
+        if (_tutorial == null)
+            _tutorial = FindObjectOfType<TutorialController>();
+
+        return _tutorial;
+    }
+
+
+    private void UpdateRestartLabel()
+    {
+        if (_restartButtonLabel == null)
+            return;
+
+        TutorialController tutorial = GetTutorial();
+
+        _restartButtonLabel.text = tutorial != null && tutorial.IsRunning
+            ? _restartTutorialText
+            : _restartGameText;
     }
 
 
@@ -382,10 +470,63 @@ public class WinterMansionMenuController : MonoBehaviour
         if (!_gameStarted || !_paused || _transitioning)
             return;
 
-        StartCoroutine(ReloadCurrentScene(false));
+        StartCoroutine(ReturnToTitleRoutine());
     }
 
+    private IEnumerator ReturnToTitleRoutine()
+    {
+        if (SceneLoader.Instance == null ||
+            SceneLoader.Instance.IsLoading)
+        {
+            yield break;
+        }
 
+        _transitioning = true;
+
+        _menuGroup.interactable = false;
+        _menuGroup.blocksRaycasts = false;
+
+        ClearEventSystemSelection();
+
+        AudioSystem.Instance?.SetMenuActive(true);
+
+        yield return SceneLoader.Instance.LoadSceneRoutine(
+            "Menu",
+            false
+        );
+
+        // Возвращаем постоянное меню в начальное состояние.
+        _gameStarted = false;
+        _paused = false;
+        _optionsOpenedFromPause = false;
+
+        _menuRoot.SetActive(true);
+
+        _menuGroup.alpha = 1f;
+        _menuGroup.interactable = true;
+        _menuGroup.blocksRaycasts = true;
+
+        ShowTitlePage();
+        
+        SetEventSystemNavigation(true);
+
+        Time.timeScale = 0f;
+
+        SetInputMode(InputMode.Locked);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        AudioSystem.Instance?.SetMenuActive(true);
+
+        MenuBracketButton.UsePointerMode();
+
+        SelectButton(_firstTitleButton);
+
+        yield return FadeFromBlack();
+
+        _transitioning = false;
+    }
     // =========================================
     // OPTIONS PAGE
     // =========================================
@@ -469,7 +610,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
     public void SetMasterVolume(float value)
     {
-        WinterMansionAudioManager.Instance?.SetMasterVolume(value);
+        AudioSystem.Instance?.SetMasterVolume(value);
     }
 
 
@@ -477,30 +618,30 @@ public class WinterMansionMenuController : MonoBehaviour
     {
         Debug.Log($"[MENU] Slider sent value: {value}");
 
-        if (WinterMansionAudioManager.Instance == null)
+        if (AudioSystem.Instance == null)
         {
             Debug.LogError("[MENU] AudioManager Instance is NULL!");
             return;
         }
 
-        WinterMansionAudioManager.Instance.SetMusicVolume(value);
+        AudioSystem.Instance.SetMusicVolume(value);
 
         Debug.Log(
             $"[MENU] AudioManager now has: " +
-            $"{WinterMansionAudioManager.Instance.MusicVolume * 100f}%"
+            $"{AudioSystem.Instance.MusicVolume * 100f}%"
         );
     }
 
 
     public void SetSfxVolume(float value)
     {
-        WinterMansionAudioManager.Instance?.SetSfxVolume(value);
+        AudioSystem.Instance?.SetSfxVolume(value);
     }
 
 
     public void SetMuteAll(bool muted)
     {
-        WinterMansionAudioManager.Instance?.SetMuteAll(muted);
+        AudioSystem.Instance?.SetMuteAll(muted);
     }
 
 
@@ -510,13 +651,13 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private void SyncAudioSettingsUI()
     {
-        WinterMansionAudioManager audio =
-            WinterMansionAudioManager.Instance;
+        AudioSystem audio =
+            AudioSystem.Instance;
 
         if (audio == null)
         {
             Debug.LogWarning(
-                "WinterMansionAudioManager was not found."
+                "AudioSystem was not found."
             );
 
             return;
@@ -621,7 +762,20 @@ public class WinterMansionMenuController : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
     }
+    private void SetEventSystemNavigation(bool enabled)
+    {
+        EventSystem eventSystem = EventSystem.current;
 
+        if (eventSystem == null)
+            return;
+
+        eventSystem.sendNavigationEvents = enabled;
+
+        if (!enabled)
+        {
+            eventSystem.SetSelectedGameObject(null);
+        }
+    }
 
     private static void ResetBracketVisuals(GameObject page)
     {
@@ -709,7 +863,8 @@ public class WinterMansionMenuController : MonoBehaviour
 
 
         _menuRoot.SetActive(false);
-
+        
+        SetEventSystemNavigation(false);
 
         // Восстанавливаем время.
 
@@ -730,7 +885,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
         // Возвращаем музыку текущего игрового состояния.
 
-        WinterMansionAudioManager.Instance?.SetMenuActive(false);
+        AudioSystem.Instance?.SetMenuActive(false);
 
 
         _transitioning = false;
@@ -739,64 +894,64 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private IEnumerator ReloadCurrentScene(bool restartIntoGameplay)
     {
-        _transitioning = true;
+        if (_transitioning)
+            yield break;
 
-        // Проверяем, назначен ли ScreenFade.
-        if (_screenFade == null)
+        if (SceneLoader.Instance == null ||
+            SceneLoader.Instance.IsLoading)
         {
-            Debug.LogError(
-                "Winter Mansion Menu: ScreenFade is not assigned. " +
-                "Assign the FadeOverlay object in the Inspector.",
-                this
-            );
-
-            _transitioning = false;
             yield break;
         }
 
-        // Запрещаем взаимодействие с кнопками во время перехода.
+        string currentScene =
+            SceneManager.GetActiveScene().name;
+
+        if (!Application.CanStreamedLevelBeLoaded(currentScene))
+        {
+            Debug.LogError(
+                $"Scene '{currentScene}' is missing from Build Settings."
+            );
+
+            yield break;
+        }
+
+        _transitioning = true;
+
         _menuGroup.interactable = false;
         _menuGroup.blocksRaycasts = false;
 
         ClearEventSystemSelection();
+
         ResetBracketVisuals(_pausePage);
 
-        // Запускаем полное затемнение экрана.
-        bool fadeCompleted = false;
-
-        _screenFade.FadeToBlack(() =>
+        if (restartIntoGameplay)
         {
-            fadeCompleted = true;
-        });
-
-        // Ждём, пока экран полностью не станет чёрным.
-        // Используем unscaled-время внутри ScreenFade,
-        // поэтому пауза не мешает анимации.
-
-        while (!fadeCompleted)
-        {
-            yield return null;
+            LevelRestartFlags.PrepareRestart();
         }
 
-        // Сохраняем поведение Restart и Return to Title.
-        _restartIntoGameplay = restartIntoGameplay;
+        yield return SceneLoader.Instance.LoadSceneRoutine(
+            currentScene,
+            false
+        );
 
-        // Возвращаем нормальное время перед загрузкой сцены.
+        _gameStarted = true;
+        _paused = false;
+
+        _menuRoot.SetActive(false);
+
         Time.timeScale = 1f;
 
-        // Сбрасываем режим управления.
         SetInputMode(InputMode.Explore);
 
-        // Показываем курсор.
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
 
-        // Загружаем текущую сцену заново.
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        AudioSystem.Instance?.SetMenuActive(false);
+
+        yield return FadeFromBlack();
+
+        _transitioning = false;
     }
-
 
     // =========================================
     // MENU FADE
@@ -881,5 +1036,26 @@ public class WinterMansionMenuController : MonoBehaviour
         {
             InputModeController.Instance.SetMode(mode);
         }
+    }
+    
+    private IEnumerator FadeFromBlack()
+    {
+        ScreenFade fade = ScreenFade.Instance;
+
+        if (fade == null)
+        {
+            Debug.LogError("ScreenFade service not found.");
+            yield break;
+        }
+
+        bool completed = false;
+
+        fade.FadeOut(() =>
+        {
+            completed = true;
+        });
+
+        while (!completed)
+            yield return null;
     }
 }

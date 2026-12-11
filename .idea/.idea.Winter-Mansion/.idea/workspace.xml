@@ -3,30 +3,11 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
-  <component name="CMakeProjectFlavorService">
-    <option name="flavorId" value="CMakePlainProjectFlavor" />
-  </component>
   <component name="CMakeSettings">
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6cc86c06-a3f5-43ac-bb8d-adbefd69ab12" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/indexLayout.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatCardExitAnimators.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatCardExitAnimators.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatUIExitAnimator.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatUIExitAnimator.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/HealthBarAnimator.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/HealthBarAnimator.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Winter-Mansion/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefubs/UI/CardSlot.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefubs/UI/CardSlot.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CombatSystem/CombatUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CombatSystem/CombatUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatCardView.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatCardView.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Bold SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Regular SDF.asset" afterDir="false" />
-    </list>
+    <list default="true" id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -36,8 +17,13 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatCardExitAnimators.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/UI_Animations/CombatUIExitAnimator.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/1077ddf9e4c94c38ab182737e32adf81a200/e4/84103229/CanvasGroup.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3209c419f8514dc7af6f7bbce69cabc61f7200/4a/b31e89ff/Cursor.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/3209c419f8514dc7af6f7bbce69cabc61f7200/ae/4927f9c4/CursorLockMode.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/75dac8708601498aacd40a0d1551701e29c00/fa/79d3cbb8/Rigidbody.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/a4dec25564084f449fafc3bd052a168119000/36/50b67b4a/AudioSource.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Game/Initialization/GameInitialization.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83/InputSystem/Devices/Keyboard.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -46,68 +32,70 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000161288153162" />
-      <entry key="MS500" value="1.110032376695394" />
-      <entry key="S2" value="1.5759438211746786" />
-      <entry key="S5" value="1.8019587853369634" />
-      <entry key="S10" value="1.895521515842564" />
-      <entry key="S30" value="1.9638852657545567" />
-      <entry key="S60" value="1.9817765864795094" />
-      <entry key="M2" value="1.990850012515074" />
-      <entry key="M5" value="2.0743822927658853" />
-      <entry key="M10" value="6.071243646814176" />
-      <entry key="M15" value="17.848136669018817" />
-      <entry key="M30" value="64.49437030671447" />
-      <entry key="H1" value="126.6002543108494" />
-      <entry key="H2" value="178.09237095321512" />
-      <entry key="H4" value="211.38283614214498" />
-      <entry key="D1" value="243.90918436313973" />
-      <entry key="W1" value="249.97438632714838" />
+      <entry key="MS100" value="1.6752031199606985" />
+      <entry key="MS500" value="2.5861126312073752" />
+      <entry key="S2" value="2.8860185428956977" />
+      <entry key="S5" value="2.9534915586193513" />
+      <entry key="S10" value="2.9766000422433367" />
+      <entry key="S30" value="3.0136293798769493" />
+      <entry key="S60" value="3.1425945675340574" />
+      <entry key="M2" value="3.3808205320111457" />
+      <entry key="M5" value="3.814579851664763" />
+      <entry key="M10" value="7.841827594911704" />
+      <entry key="M15" value="16.579362231570737" />
+      <entry key="M30" value="44.62851717593894" />
+      <entry key="H1" value="77.40812124072552" />
+      <entry key="H2" value="103.00335914530851" />
+      <entry key="H4" value="119.118889378159" />
+      <entry key="D1" value="134.63992964691232" />
+      <entry key="W1" value="137.5144636361013" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="5.483194330622577E-175" />
-      <entry key="S10" value="7.4048594386547E-88" />
-      <entry key="S30" value="9.04812888012785E-30" />
-      <entry key="S60" value="3.108807750653229E-15" />
-      <entry key="M2" value="9.338783158678152E-8" />
-      <entry key="M5" value="0.00819816876021232" />
-      <entry key="M10" value="0.45864951625014666" />
-      <entry key="M15" value="1.7901156181168671" />
-      <entry key="M30" value="7.050088756692647" />
-      <entry key="H1" value="14.035750257841194" />
-      <entry key="H2" value="19.819310064029636" />
-      <entry key="H4" value="23.55572284519393" />
-      <entry key="D1" value="27.20470720156477" />
-      <entry key="W1" value="27.88497310769264" />
+      <entry key="MS100" value="6.16409059418751E-85" />
+      <entry key="MS500" value="1.4387117900082986E-17" />
+      <entry key="S2" value="6.16314253832244E-5" />
+      <entry key="S5" value="0.021849650280863376" />
+      <entry key="S10" value="0.1825252426232173" />
+      <entry key="S30" value="1.096066983875633" />
+      <entry key="S60" value="1.989520212776853" />
+      <entry key="M2" value="2.7819975233483807" />
+      <entry key="M5" value="3.453342226517432" />
+      <entry key="M10" value="4.0319095730800925" />
+      <entry key="M15" value="5.047731235390257" />
+      <entry key="M30" value="8.833260193234729" />
+      <entry key="H1" value="13.973705422191884" />
+      <entry key="H2" value="18.408753161584922" />
+      <entry key="H4" value="21.371273548155397" />
+      <entry key="D1" value="24.34208734647033" />
+      <entry key="W1" value="24.90460963573664" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8888564331572717" />
-      <entry key="MS500" value="1.083287890433222" />
-      <entry key="S2" value="1.5654966825450791" />
-      <entry key="S5" value="1.7970519047767401" />
-      <entry key="S10" value="1.8929173221484092" />
-      <entry key="S30" value="1.9629804745528503" />
-      <entry key="S60" value="1.9813193843742751" />
-      <entry key="M2" value="1.990620284641477" />
-      <entry key="M5" value="2.0824214702445416" />
-      <entry key="M10" value="6.527896005519311" />
-      <entry key="M15" value="19.633088146631682" />
-      <entry key="M30" value="71.5342407318897" />
-      <entry key="H1" value="140.62580008296172" />
-      <entry key="H2" value="197.90446479201034" />
-      <entry key="H4" value="234.9342672857721" />
-      <entry key="D1" value="271.1130649442889" />
-      <entry key="W1" value="277.8592383800833" />
+      <entry key="MS100" value="1.3316850333868868" />
+      <entry key="MS500" value="2.4127662699463683" />
+      <entry key="S2" value="2.831860609671921" />
+      <entry key="S5" value="2.9487392811538" />
+      <entry key="S10" value="3.1294958904837267" />
+      <entry key="S30" value="4.066384692244985" />
+      <entry key="S60" value="5.0938345181144955" />
+      <entry key="M2" value="6.136250888254019" />
+      <entry key="M5" value="7.2547078458208585" />
+      <entry key="M10" value="11.865087526198321" />
+      <entry key="M15" value="21.618498027944796" />
+      <entry key="M30" value="53.4523913766997" />
+      <entry key="H1" value="91.37381216725474" />
+      <entry key="H2" value="121.4067035844043" />
+      <entry key="H4" value="140.4869956897997" />
+      <entry key="D1" value="158.98141228292855" />
+      <entry key="W1" value="162.41898481338063" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 0,
-  &quot;fromUser&quot;: false
+  &quot;associatedIndex&quot;: 2
 }</component>
-  <component name="ProjectId" id="3MjBVSUUEWJgWYrO4TPLfvFTR60" />
+  <component name="ProjectId" id="3MvGN9zb6tcTqwSqn3ZxdcWAZ1l" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -127,14 +115,15 @@
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.11f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath C:\Users\Asus\Downloads\Winter-Mansion -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Asus\Downloads\Winter-Mansion" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath D:\Projects\Unity\Winter-Mansion -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\Projects\Unity\Winter-Mansion" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -143,12 +132,25 @@
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.3.11f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath C:\Users\Asus\Downloads\Winter-Mansion -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Asus\Downloads\Winter-Mansion" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath D:\Projects\Unity\Winter-Mansion -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\Projects\Unity\Winter-Mansion" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
       <option name="MIXED_MODE_DEBUG" value="0" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Attach to Unity Editor &amp; Play" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="UNITY_ATTACH_AND_PLAY" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
+      <option name="allowRunningInParallel" value="false" />
+      <option name="listenPortForConnections" value="false" />
+      <option name="pid" />
+      <option name="projectPathOnTarget" />
+      <option name="runtimes">
+        <list />
+      </option>
+      <option name="selectedOptions">
+        <list />
+      </option>
       <method v="2" />
     </configuration>
     <configuration name="Attach to Unity Editor" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
@@ -168,13 +170,15 @@
       <method v="2" />
     </configuration>
   </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="6cc86c06-a3f5-43ac-bb8d-adbefd69ab12" name="Changes" comment="" />
-      <created>1795854129581</created>
+      <changelist id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="" />
+      <created>1796223584775</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1795854129581</updated>
+      <updated>1796223584775</updated>
+      <workItem from="1796223585753" duration="51633000" />
     </task>
     <servers />
   </component>
@@ -189,4 +193,8 @@
     <option name="unityProjectFolder" value="true" />
   </component>
   <component name="UnityUnitTestConfiguration" currentTestLauncher="Both" />
+  <component name="VcsManagerConfiguration">
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
 </project>

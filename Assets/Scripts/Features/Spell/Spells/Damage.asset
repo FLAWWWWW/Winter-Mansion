@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1d34c6f0751b8f4e95538c4ceddcbdc, type: 3}
+  m_Name: Damage
+  m_EditorClassIdentifier: Assembly-CSharp::SpellData
+  spellName: Disrespect
+  effectPrefab: {fileID: 2254430669519121405, guid: e0244f417ae5ea24182475e502ef5a73, type: 3}
+  effectType: 33
+  scopeType: 2
+  statusEffect: {fileID: 0}
+  min_value: 3
+  max_value: 6
+  range: 10
+  duration: 0
+  energyCost: 0
+  chainMaxTargets: 3
+  chainRange: 5
+  chainDamageMultiplier: 0.75
+  chainRequiresLineOfSight: 1
