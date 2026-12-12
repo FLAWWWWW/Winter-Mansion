@@ -86,14 +86,7 @@ public class InputModeController : Singleton<InputModeController>
         BindCombatManager();
     }
 
-    private void Update()
-    {
-        if (_combatManager == null && CombatManager.Instance != null)
-        {
-            BindCombatManager();
-        }
-    }
-    
+
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= HandleSceneLoaded;

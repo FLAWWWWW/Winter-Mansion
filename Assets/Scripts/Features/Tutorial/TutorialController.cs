@@ -171,18 +171,7 @@ public class TutorialController : MonoBehaviour
         _running = true;
 
         // Блокируем всё, кроме нужного.
-        InputModeController input = InputModeController.Instance;
-
-        if (input != null)
-        {
-            input.SetMode(InputMode.Explore);
-            input.SetRestriction(_allowedActions);
-        }
-        Debug.Log(
-            "[Tutorial] Input mode: Explore. Allowed actions: " +
-            string.Join(", ", _allowedActions),
-            this
-        );
+        InputModeController.Instance?.SetRestriction(_allowedActions);
 
         ApplyFallDamage();
 

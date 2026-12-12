@@ -63,6 +63,7 @@ public class StairToMainTransition : MonoBehaviour
             stairRoot.SetActive(false);
             mainRoot.SetActive(true);
             onMainActivated?.Invoke();
+            InputModeController.Instance?.SetMode(InputMode.Explore);
             SetFade(0f);
             StartCoroutine(InvokeShownNextFrame());
             return;
@@ -104,6 +105,7 @@ public class StairToMainTransition : MonoBehaviour
         stairRoot.SetActive(false);
         mainRoot.SetActive(true);
         onMainActivated?.Invoke();
+        InputModeController.Instance?.SetMode(InputMode.Explore);
 
         // Даём системам Main отработать Awake/Start (камера, InputModeController, враги).
         yield return null;

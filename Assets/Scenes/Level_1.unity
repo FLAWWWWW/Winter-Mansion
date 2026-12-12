@@ -3233,7 +3233,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bd3fb349dc44c0498fe198505218df0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClockPuzzle
-  _targetHour: 14
+  _targetHour: 2
   _targetMinute: 32
   _clockPanel: {fileID: 1293653916}
   _view: {fileID: 418498332}
