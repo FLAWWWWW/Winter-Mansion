@@ -9,8 +9,6 @@
   <component name="ChangeListManager">
     <list default="true" id="036ffec1-a440-49b2-9ee1-4a5666864572" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Boot.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CinzelDecorative-Regular SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CormorantGaramond-VariableFont_wght SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/UI/MainMenu/Fonts/CormorantGaramond-VariableFont_wght SDF.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

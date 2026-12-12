@@ -230,7 +230,20 @@ public class AudioSystem : Singleton<AudioSystem>
 
         RefreshMusic();
     }
+    private void Update()
+    {
+        // Проверяем, появился ли новый CombatManager.
+        CombatManager currentManager = CombatManager.Instance;
 
+        if (currentManager == _boundCombatManager)
+            return;
+
+        // Подключаемся к новому менеджеру.
+        BindCombatManager();
+
+        // Обновляем музыкальное состояние.
+        RefreshMusic();
+    }
 
     private void OnDisable()
     {
@@ -308,22 +321,52 @@ public class AudioSystem : Singleton<AudioSystem>
     {
         CombatManager manager = CombatManager.Instance;
 
-        // Уже подписаны на нужный CombatManager.
+
+        // Если уже подключены к нужному менеджеру,
+        // повторно ничего не делаем.
+
         if (manager == _boundCombatManager)
             return;
 
+
+        // Убираем старую подписку.
+
         UnbindCombatManager();
+
+
+        // Запоминаем новый CombatManager.
 
         _boundCombatManager = manager;
 
+
+        // Если менеджера пока нет,
+        // значит, бой не активен.
+
         if (_boundCombatManager == null)
+        {
+            _combatActive = false;
             return;
+        }
+
+
+        // Подписываемся на события.
 
         _boundCombatManager.OnCombatStarted +=
             HandleCombatStarted;
 
         _boundCombatManager.OnCombatEnded +=
             HandleCombatEnded;
+
+
+        // Считываем состояние боя.
+        // Это важно, если подключились уже после его начала.
+
+        _combatActive = CombatManager.combatActive;
+
+
+        Debug.Log(
+            "[AudioSystem] Successfully connected to CombatManager."
+        );
     }
 
 
@@ -362,7 +405,51 @@ public class AudioSystem : Singleton<AudioSystem>
     // =========================================
     // MUSIC STATE CONTROL
     // =========================================
+// =========================================
+// STOP WORLD MUSIC FOR COMBAT
+// =========================================
 
+    private void StopWorldMusicForCombat()
+    {
+        // Останавливаем возможный Crossfade.
+        StopCurrentFade();
+
+
+        // Останавливаем первый музыкальный источник.
+
+        if (_musicSourceA != null)
+        {
+            _musicSourceA.Stop();
+
+            SetSourceWeight(
+                _musicSourceA,
+                0f
+            );
+        }
+
+
+        // Останавливаем второй музыкальный источник.
+
+        if (_musicSourceB != null)
+        {
+            _musicSourceB.Stop();
+
+            SetSourceWeight(
+                _musicSourceB,
+                0f
+            );
+        }
+
+
+        // Обновляем громкость.
+
+        ApplyMusicVolumes();
+
+
+        Debug.Log(
+            "[AudioSystem] World music stopped. Combat music can play."
+        );
+    }
     public void SetMenuActive(bool active)
     {
         if (_menuActive == active)
@@ -448,8 +535,20 @@ public class AudioSystem : Singleton<AudioSystem>
         if (_deathAudioActive)
             return;
 
+
         WinterMansionMusicStates state =
             GetDesiredMusicState();
+
+
+        // При начале боя полностью останавливаем
+        // обычную музыку исследования.
+
+        if (state == WinterMansionMusicStates.Combat)
+        {
+            StopWorldMusicForCombat();
+            return;
+        }
+
 
         AudioClip targetClip = GetMusicClip(state);
 

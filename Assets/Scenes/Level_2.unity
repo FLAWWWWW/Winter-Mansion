@@ -2443,7 +2443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleDialogue
   bubblePrefab: {fileID: 3311300725908984256, guid: 3216dda6bc7b57f4fb626488c49e9854, type: 3}
-  canvasRoot: {fileID: 0}
+  canvasRoot: {fileID: 355036425}
   position: {x: 1370, y: 770}
   charsPerSecond: 30
   showTime: 2.5
