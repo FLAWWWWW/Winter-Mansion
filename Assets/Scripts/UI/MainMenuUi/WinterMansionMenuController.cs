@@ -2,7 +2,6 @@
 using System;
 using System.Collections;
 using TMPro;
-using UI.MainMenuUi;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -11,20 +10,23 @@ using UnityEngine.UI;
 
 public class WinterMansionMenuController : MonoBehaviour
 {
-    // =========================================
-    // UI ROOT AND PAGES
-    // =========================================
+// =========================================
+// UI COMPONENTS
+// =========================================
 
-    [Header("UI Root and Pages")]
+    [Header("UI Root")]
 
     [SerializeField] private GameObject _menuRoot;
     [SerializeField] private CanvasGroup _menuGroup;
 
-    [SerializeField] private GameObject _titlePage;
-    [SerializeField] private GameObject _pausePage;
-    [SerializeField] private GameObject _optionsPage;
 
+    [Header("Screens")]
 
+    [SerializeField] private TitleScreen _titleScreen;
+
+    [SerializeField] private PauseMenu _pauseMenu;
+
+    [SerializeField] private OptionsPanel _optionsPanel;
     // =========================================
     // DEFAULT BUTTON SELECTIONSt
 
@@ -63,8 +65,6 @@ public class WinterMansionMenuController : MonoBehaviour
 
     [Header("Transition")] [SerializeField]
     private float _fadeDuration = 0.35f;
-    [SerializeField] private Blackout _blackout;
-    [SerializeField] private ScreenFade _screenFade;
     
     // =========================================
     // GAME STATE
@@ -91,10 +91,6 @@ public class WinterMansionMenuController : MonoBehaviour
     [Header("Restart")]
     [Tooltip("Туториал уровня (если есть). Пусто — ищется на сцене автоматически.")]
     [SerializeField] private TutorialController _tutorial;
-    [Tooltip("Текст на кнопке Restart в меню паузы (необязательно).")]
-    [SerializeField] private TMP_Text _restartButtonLabel;
-    [SerializeField] private string _restartGameText = "Restart";
-    [SerializeField] private string _restartTutorialText = "Restart Tutorial";
 
     private static bool _restartIntoGameplay;
 
@@ -107,9 +103,9 @@ public class WinterMansionMenuController : MonoBehaviour
     {
         if (_menuRoot == null ||
             _menuGroup == null ||
-            _titlePage == null ||
-            _pausePage == null ||
-            _optionsPage == null)
+            _titleScreen == null ||
+            _pauseMenu== null ||
+            _optionsPanel == null)
         {
             Debug.LogError(
                 "Winter Mansion Menu: assign Menu Root, Canvas Group and all three pages.",
@@ -121,11 +117,12 @@ public class WinterMansionMenuController : MonoBehaviour
         }
         _menuRoot.SetActive(true);
 
-        _savedTimeScale = Time.timeScale;
-        
         _menuGroup.alpha = 1f;
         _menuGroup.interactable = true;
         _menuGroup.blocksRaycasts = true;
+        
+        _pauseMenu.Hide();
+        _optionsPanel.Hide();
 
 
         // Если сцена перезапущена кнопкой Restart
@@ -179,7 +176,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
         MenuBracketButton.UsePointerMode();
 
-        SelectButton(_firstTitleButton);
+        _titleScreen.SelectFirstButton();
 
 
         // Загружаем сохранённые значения громкости.
@@ -207,7 +204,7 @@ public class WinterMansionMenuController : MonoBehaviour
         // Если открыта страница Options,
         // Escape возвращает на предыдущую страницу.
 
-        if (_optionsPage.activeSelf)
+        if (_optionsPanel != null && _optionsPanel.IsVisible)
         {
             BackFromOptions();
             return;
@@ -310,19 +307,6 @@ public class WinterMansionMenuController : MonoBehaviour
     {
         StartCoroutine(NewGameStart());
     }
-
-
-    public void ContinueGame()
-    {
-        ShowStatus("No save data found yet.");
-    }
-
-
-    public void LoadGame()
-    {
-        ShowStatus("Loading saved games is not implemented yet.");
-    }
-
 
     // =========================================
     // PAUSE MENU
@@ -443,14 +427,9 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private void UpdateRestartLabel()
     {
-        if (_restartButtonLabel == null)
-            return;
-
         TutorialController tutorial = GetTutorial();
-
-        _restartButtonLabel.text = tutorial != null && tutorial.IsRunning
-            ? _restartTutorialText
-            : _restartGameText;
+        
+        _pauseMenu.UpdateRestartLabel(tutorial != null && tutorial.IsRunning);
     }
 
 
@@ -510,7 +489,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
         MenuBracketButton.UsePointerMode();
 
-        SelectButton(_firstTitleButton);
+        _titleScreen.SelectFirstButton();
 
         yield return FadeFromBlack();
 
@@ -522,7 +501,7 @@ public class WinterMansionMenuController : MonoBehaviour
 
     public void OpenOptions()
     {
-        if (_transitioning || _optionsPage == null)
+        if (_transitioning || _optionsPanel == null)
             return;
 
 
@@ -533,33 +512,23 @@ public class WinterMansionMenuController : MonoBehaviour
 
         ClearEventSystemSelection();
 
-        ResetBracketVisuals(_titlePage);
-        ResetBracketVisuals(_pausePage);
+        _titleScreen.ResetVisuals();
+        _pauseMenu.ResetVisuals();
 
-
-        // Переключаем страницы.
-
-        _titlePage.SetActive(false);
-        _pausePage.SetActive(false);
-        _optionsPage.SetActive(true);
-
-
-        // Обновляем значения всех регуляторов.
-
-        SyncAudioSettingsUI();
-
-
-        // Выбираем кнопку Back.
-
+        _titleScreen.Hide();
+        _pauseMenu.Hide();
+        
+        _optionsPanel.Show();
+        
         MenuBracketButton.UseNavigationMode();
-
-        SelectButton(_optionsBackButton);
+        
+        _optionsPanel.SelectBackButton();
     }
 
 
     public void BackFromOptions()
     {
-        if (_optionsPage == null)
+        if (_optionsPanel == null)
             return;
 
 
@@ -567,10 +536,8 @@ public class WinterMansionMenuController : MonoBehaviour
 
         ClearEventSystemSelection();
 
-        ResetBracketVisuals(_optionsPage);
-
-        _optionsPage.SetActive(false);
-
+        _optionsPanel.ResetVisuals();
+        _optionsPanel.Hide();
 
         // Возвращаем страницу,
         // из которой открывались настройки.
@@ -578,18 +545,13 @@ public class WinterMansionMenuController : MonoBehaviour
         if (_optionsOpenedFromPause)
         {
             ShowPausePage();
+            _pauseMenu.SelectFirstButton();
         }
         else
         {
             ShowTitlePage();
+            _titleScreen.SelectFirstButton();
         }
-
-
-        SelectButton(
-            _optionsOpenedFromPause
-            ? _firstPauseButton
-            : _firstTitleButton
-        );
     }
 
 
@@ -599,38 +561,25 @@ public class WinterMansionMenuController : MonoBehaviour
 
     public void SetMasterVolume(float value)
     {
-        AudioSystem.Instance?.SetMasterVolume(value);
+        _optionsPanel.SetMasterVolume(value);
     }
 
 
     public void SetMusicVolume(float value)
     {
-        Debug.Log($"[MENU] Slider sent value: {value}");
-
-        if (AudioSystem.Instance == null)
-        {
-            Debug.LogError("[MENU] AudioManager Instance is NULL!");
-            return;
-        }
-
-        AudioSystem.Instance.SetMusicVolume(value);
-
-        Debug.Log(
-            $"[MENU] AudioManager now has: " +
-            $"{AudioSystem.Instance.MusicVolume * 100f}%"
-        );
+        _optionsPanel.SetMusicVolume(value);
     }
 
 
     public void SetSfxVolume(float value)
     {
-        AudioSystem.Instance?.SetSfxVolume(value);
+        _optionsPanel.SetSfxVolume(value);
     }
 
 
     public void SetMuteAll(bool muted)
     {
-        AudioSystem.Instance?.SetMuteAll(muted);
+        _optionsPanel.SetMuteAll(muted);
     }
 
 
@@ -640,48 +589,9 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private void SyncAudioSettingsUI()
     {
-        AudioSystem audio =
-            AudioSystem.Instance;
-
-        if (audio == null)
+        if (_optionsPanel != null)
         {
-            Debug.LogWarning(
-                "AudioSystem was not found."
-            );
-
-            return;
-        }
-
-
-        if (_masterVolumeSlider != null)
-        {
-            _masterVolumeSlider.SetValueWithoutNotify(
-                audio.MasterVolume
-            );
-        }
-
-
-        if (_musicVolumeSlider != null)
-        {
-            _musicVolumeSlider.SetValueWithoutNotify(
-                audio.MusicVolume
-            );
-        }
-
-
-        if (_sfxVolumeSlider != null)
-        {
-            _sfxVolumeSlider.SetValueWithoutNotify(
-                audio.SfxVolume
-            );
-        }
-
-
-        if (_muteAllToggle != null)
-        {
-            _muteAllToggle.SetIsOnWithoutNotify(
-                audio.IsMuted
-            );
+            _optionsPanel.SyncAudioSettingsUI();
         }
     }
 
@@ -706,40 +616,21 @@ public class WinterMansionMenuController : MonoBehaviour
 
     private void ShowTitlePage()
     {
-        _titlePage.SetActive(true);
-        _pausePage.SetActive(false);
-        _optionsPage.SetActive(false);
-
-        ClearStatus();
+        _pauseMenu.Hide();
+        _optionsPanel.Hide();
+        
+        _titleScreen.Show();
     }
 
 
     private void ShowPausePage()
     {
-        _titlePage.SetActive(false);
-        _pausePage.SetActive(true);
-        _optionsPage.SetActive(false);
-
-        ClearStatus();
+        _titleScreen.Hide();
+        _optionsPanel.Hide();
+        
+        _pauseMenu.Show();
     }
-
-
-    private void ShowStatus(string message)
-    {
-        if (_statusText != null)
-            _statusText.text = message;
-
-        Debug.Log(message);
-    }
-
-
-    private void ClearStatus()
-    {
-        if (_statusText != null)
-            _statusText.text = string.Empty;
-    }
-
-
+    
     // =========================================
     // EVENT SYSTEM AND BRACKETS
     // =========================================
@@ -765,41 +656,7 @@ public class WinterMansionMenuController : MonoBehaviour
             eventSystem.SetSelectedGameObject(null);
         }
     }
-
-    private static void ResetBracketVisuals(GameObject page)
-    {
-        if (page == null)
-            return;
-
-
-        MenuBracketButton[] bracketButtons =
-            page.GetComponentsInChildren<MenuBracketButton>(true);
-
-
-        foreach (MenuBracketButton bracketButton in bracketButtons)
-        {
-            if (bracketButton != null)
-            {
-                bracketButton.ResetVisualState();
-            }
-        }
-    }
-
-
-    private void SelectButton(Button button)
-    {
-        if (button == null || EventSystem.current == null)
-            return;
-
-
-        EventSystem.current.SetSelectedGameObject(null);
-
-        EventSystem.current.SetSelectedGameObject(
-            button.gameObject
-        );
-    }
-
-
+    
     // =========================================
     // GAMEPLAY TRANSITIONS
     // =========================================
@@ -901,8 +758,8 @@ public class WinterMansionMenuController : MonoBehaviour
         _menuGroup.blocksRaycasts = false;
 
         ClearEventSystemSelection();
-
-        ResetBracketVisuals(_pausePage);
+        
+        _pauseMenu.ResetVisuals();
 
         if (restartIntoGameplay)
         {
@@ -957,11 +814,11 @@ public class WinterMansionMenuController : MonoBehaviour
 
         if (_paused)
         {
-            SelectButton(_firstPauseButton);
+            _pauseMenu.SelectFirstButton();
         }
         else if (!_gameStarted)
         {
-            SelectButton(_firstTitleButton);
+            _titleScreen.SelectFirstButton();
         }
     }
 
