@@ -1128,7 +1128,7 @@ GameObject:
   - component: {fileID: 126141491}
   - component: {fileID: 126141493}
   - component: {fileID: 126141492}
-  - component: {fileID: 126141494}
+  - component: {fileID: 126141495}
   m_Layer: 0
   m_Name: Hourhand
   m_TagString: Untagged
@@ -1193,7 +1193,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 126141490}
   m_CullTransparentMesh: 1
---- !u!114 &126141494
+--- !u!114 &126141495
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1202,9 +1202,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 126141490}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49cf06bd80da6144fa662b5ec831e0be, type: 3}
+  m_Script: {fileID: 11500000, guid: 8fb7859ed9e84f5499259665469c6400, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClockHand
+  m_EditorClassIdentifier: Assembly-CSharp::ClockInput
   _clockFace: {fileID: 1740816716}
   _puzzle: {fileID: 418498330}
   _isHourHand: 1
@@ -3116,6 +3116,7 @@ GameObject:
   - component: {fileID: 418498331}
   - component: {fileID: 418498330}
   - component: {fileID: 418498329}
+  - component: {fileID: 418498332}
   m_Layer: 0
   m_Name: ClockPuzzleManager
   m_TagString: Untagged
@@ -3235,16 +3236,8 @@ MonoBehaviour:
   _targetHour: 2
   _targetMinute: 32
   _clockPanel: {fileID: 1293653916}
-  _timeText: {fileID: 1002140589}
-  _hintText: {fileID: 1002140589}
-  _hintMessage: "\u0412\u044B\u0441\u0442\u0430\u0432\u044C \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u0435
-    \u0432\u0440\u0435\u043C\u044F"
-  _solvedMessage: "\u0412\u0435\u0440\u043D\u043E! \u041C\u0435\u0445\u0430\u043D\u0438\u0437\u043C
-    \u0449\u0451\u043B\u043A\u043D\u0443\u043B..."
-  _solvedColor: {r: 0.55, g: 1, b: 0.6, a: 1}
+  _view: {fileID: 418498332}
   _solvedDisplayTime: 2
-  _hourHand: {fileID: 126141494}
-  _minuteHand: {fileID: 1357599327}
   _audioSource: {fileID: 418498329}
   _successSound: {fileID: 8300000, guid: a508ab36a490d5d4abc1fe9ebd37cbd6, type: 3}
   _onSolved:
@@ -3289,6 +3282,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1010938700}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &418498332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418498328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc269604311a3b345ae831d56df6b963, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClockView
+  _hourHand: {fileID: 126141491}
+  _minuteHand: {fileID: 1357599324}
+  _timeText: {fileID: 1002140589}
+  _hintText: {fileID: 0}
+  _hintMessage: "\u0412\u044B\u0441\u0442\u0430\u0432\u044C \u043F\u0440\u0430\u0432\u0438\u043B\u044C\u043D\u043E\u0435
+    \u0432\u0440\u0435\u043C\u044F"
+  _solvedMessage: "\u0412\u0435\u0440\u043D\u043E! \u041C\u0435\u0445\u0430\u043D\u0438\u0437\u043C
+    \u0449\u0451\u043B\u043A\u043D\u0443\u043B..."
+  _solvedColor: {r: 0.55, g: 1, b: 0.6, a: 1}
 --- !u!1 &435018274
 GameObject:
   m_ObjectHideFlags: 0
@@ -12748,7 +12762,7 @@ GameObject:
   - component: {fileID: 1357599324}
   - component: {fileID: 1357599326}
   - component: {fileID: 1357599325}
-  - component: {fileID: 1357599327}
+  - component: {fileID: 1357599328}
   m_Layer: 0
   m_Name: MinuteHand
   m_TagString: Untagged
@@ -12813,7 +12827,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1357599323}
   m_CullTransparentMesh: 1
---- !u!114 &1357599327
+--- !u!114 &1357599328
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12822,9 +12836,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1357599323}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49cf06bd80da6144fa662b5ec831e0be, type: 3}
+  m_Script: {fileID: 11500000, guid: 8fb7859ed9e84f5499259665469c6400, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClockHand
+  m_EditorClassIdentifier: Assembly-CSharp::ClockInput
   _clockFace: {fileID: 1740816716}
   _puzzle: {fileID: 418498330}
   _isHourHand: 0
