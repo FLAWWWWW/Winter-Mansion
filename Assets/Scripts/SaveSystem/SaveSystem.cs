@@ -26,6 +26,8 @@ public class SaveSystem : MonoBehaviour
     public int ActiveSlotIndex => _activeSlotIndex;
 
     public SaveGameData ActiveSaveData => _activeData;
+    
+    public bool IsRestoringPlayer { get; private set; }
 
 
     // =========================================
@@ -380,12 +382,16 @@ public class SaveSystem : MonoBehaviour
 
         if (_pendingPlayerRestore)
         {
+            IsRestoringPlayer = true;
+
             StartCoroutine(
                 RestorePlayerAfterLoad(scene.name)
             );
         }
         else
         {
+            IsRestoringPlayer = false;
+
             StartCoroutine(
                 CaptureNewScene(scene.name)
             );
@@ -424,6 +430,8 @@ public class SaveSystem : MonoBehaviour
 
             _pendingPlayerRestore = false;
 
+            IsRestoringPlayer = false;
+
             yield break;
         }
 
@@ -460,8 +468,10 @@ public class SaveSystem : MonoBehaviour
 
         _pendingPlayerRestore = false;
 
+        IsRestoringPlayer = false;
 
-        // Обновляем данные после успешной загрузки.
+
+// Обновляем данные после успешной загрузки.
 
         SaveActiveSlot();
     }
