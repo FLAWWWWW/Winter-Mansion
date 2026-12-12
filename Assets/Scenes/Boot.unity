@@ -5937,7 +5937,7 @@ MonoBehaviour:
   _musicSourceB: {fileID: 1957698147}
   _sfxSource: {fileID: 1855869379}
   _menuMusic: {fileID: 8300000, guid: 6b534ca4a4de0ea4c89606b10dac754c, type: 3}
-  _explorationMusic: {fileID: 8300000, guid: e46ffecdaba3a714e86d679356f5ac52, type: 3}
+  _explorationMusic: {fileID: 8300000, guid: 6b534ca4a4de0ea4c89606b10dac754c, type: 3}
   _puzzleMusic: {fileID: 8300000, guid: cdd42aa8ac51fb849aadb4334f624193, type: 3}
   _crossfadeDuration: 2.5
   _defaultMasterVolume: 1
