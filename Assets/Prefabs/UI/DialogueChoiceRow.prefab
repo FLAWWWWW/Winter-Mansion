@@ -129,9 +129,9 @@ MonoBehaviour:
   label: {fileID: 8944692380975163695}
   highlight: {fileID: 9171823293661599346}
   iconPlacement: 1
-  iconSize: 36
+  iconSize: 120
   iconTextGap: 12
-  outsideIconGap: 20
+  outsideIconGap: 25
   padding: {x: 10, y: 6}
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   selectedColor: {r: 1, g: 0.92, b: 0.5, a: 0.9}
