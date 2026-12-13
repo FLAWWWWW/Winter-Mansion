@@ -23,7 +23,7 @@ public class DialogueManager : MonoBehaviour
     [Header("Bubbles")]
     [Tooltip("Max bubbles visible at once. A DialogueSequence can override this. The answer menu counts as one.")]
     [SerializeField, Min(1)] private int maxVisibleBubbles = 3;
-    [SerializeField] private float bubbleSpacing = 12f;
+    [SerializeField] private float bubbleSpacing = 1f;
     [Tooltip("Typewriter speed in characters per second. 0 = show each line instantly.")]
     [SerializeField, Min(0f)] private float charsPerSecond = 45f;
 

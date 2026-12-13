@@ -166,6 +166,8 @@ MonoBehaviour:
   repeatDialogueId: 
   bubbleAnchor: {fileID: 1043229241996911909}
   endDistance: 6
+  playerFacesNpc: 1
+  playerTurnSpeed: 540
 --- !u!114 &505178542058850605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,7 +180,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 362d28d64ec874c79ae84ac2bacdc5c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCTalkApproach
-  sideDistance: 1.5
+  movePlayerToSpot: 1
+  sideDistance: 2
   walkSpeed: 3
   npcFacesPlayer: 1
   turnSpeed: 360

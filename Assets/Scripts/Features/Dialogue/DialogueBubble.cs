@@ -13,6 +13,7 @@ public class DialogueBubble : MonoBehaviour
     [System.Serializable]
     public class BubbleStyle
     {
+        public Sprite backgroundSprite;
         public Color backgroundColor = new Color(1f, 1f, 1f, 0.95f);
         public Color textColor = Color.black;
 
@@ -129,6 +130,8 @@ public class DialogueBubble : MonoBehaviour
         BubbleStyle style = speaker == DialogueSpeakerType.Player ? playerStyle : npcStyle;
         horizontalOffset = style.horizontalOffset;
         if (background != null) background.color = style.backgroundColor;
+        if (background is Image img && style.backgroundSprite != null)
+            img.sprite = style.backgroundSprite;
         if (label != null) label.color = style.textColor;
 
         IsLeaving = false;

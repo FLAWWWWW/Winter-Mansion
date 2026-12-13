@@ -5147,6 +5147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 656318235}
   - component: {fileID: 656318236}
+  - component: {fileID: 656318237}
   m_Layer: 0
   m_Name: DialogueManager
   m_TagString: Untagged
@@ -5197,6 +5198,19 @@ MonoBehaviour:
   choiceUpKey: 63
   choiceRightKey: 62
   choiceDownKey: 64
+--- !u!114 &656318237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656318234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2290b31d38d64c308a550e35ab55847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueInputLock
+  lockedMode: 3
 --- !u!43 &666152912
 Mesh:
   m_ObjectHideFlags: 0

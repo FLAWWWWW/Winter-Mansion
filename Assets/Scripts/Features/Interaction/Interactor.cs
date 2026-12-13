@@ -65,7 +65,6 @@ public class Interactor : MonoBehaviour
                 this,
                 new[] {targetObject}
                 );
-
             if (promptController != null) promptController.Show(targetObject);
 
             if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)

@@ -103,6 +103,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -216,8 +217,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -241,16 +242,18 @@ MonoBehaviour:
   label: {fileID: 303565716089810360}
   background: {fileID: 0}
   npcStyle:
+    backgroundSprite: {fileID: 21300000, guid: 87ad390efb328b9479e7effa8f156af9, type: 3}
     backgroundColor: {r: 1, g: 1, b: 1, a: 0.95}
     textColor: {r: 0, g: 0, b: 0, a: 1}
     horizontalOffset: -50
   playerStyle:
+    backgroundSprite: {fileID: 21300000, guid: 604dbaf8cff354e44b135957a179aeec, type: 3}
     backgroundColor: {r: 0.78, g: 0.9, b: 1, a: 0.95}
     textColor: {r: 0, g: 0, b: 0, a: 1}
     horizontalOffset: 50
   minWidth: 80
   maxWidth: 360
-  padding: {x: 50, y: 50}
+  padding: {x: 65, y: 50}
   keepAspectRatio: 1
   aspectRatio: {x: 593, y: 306}
   absoluteMaxWidth: 900

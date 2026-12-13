@@ -24,6 +24,8 @@ public class InteractionPromptController : MonoBehaviour
     private GameObject shownTarget;  // what the icon is currently shown for (used to restart the pop-in)
     private CanvasGroup group;
     private float popT;
+    private RectTransform parentRect;   // the rect the icon lives in (this canvas)
+    private Camera uiCamera;            // null for an Overlay root canvas, the canvas camera otherwise
 
     private void Reset()
     {
@@ -41,11 +43,18 @@ public class InteractionPromptController : MonoBehaviour
             return;
         }
 
-        // Anchored to the bottom-left of the full-screen canvas with the pivot at the icon's bottom-centre,
-        // so anchoredPosition equals the screen position divided by the canvas scale.
-        icon.anchorMin = Vector2.zero;
-        icon.anchorMax = Vector2.zero;
+        parentRect = icon.parent as RectTransform;
+        if (parentRect == null) Debug.LogError("InteractionPromptController: the icon must be a child of a RectTransform.", this);
+
+        // Anchor the icon to the parent's pivot, so anchoredPosition is measured from that same point.
+        // (ScreenPointToLocalPointInRectangle returns the position relative to the parent's pivot.)
+        Vector2 anchor = parentRect != null ? parentRect.pivot : new Vector2(0.5f, 0.5f);
+        icon.anchorMin = anchor;
+        icon.anchorMax = anchor;
         icon.pivot = new Vector2(0.5f, 0f);
+
+        Canvas root = canvas != null ? canvas.rootCanvas : null;
+        uiCamera = (root != null && root.renderMode != RenderMode.ScreenSpaceOverlay) ? root.worldCamera : null;
 
         group = icon.GetComponent<CanvasGroup>();
         if (group == null) group = icon.gameObject.AddComponent<CanvasGroup>();
@@ -107,7 +116,11 @@ public class InteractionPromptController : MonoBehaviour
 
         float bob = Mathf.Sin(Time.unscaledTime * bobSpeed) * bobHeight;
 
-        icon.anchoredPosition = new Vector2(screen.x, screen.y) / canvas.scaleFactor + new Vector2(0f, bob);
+        if (parentRect == null ||
+            !RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, new Vector2(screen.x, screen.y), uiCamera, out Vector2 local))
+            return;
+
+        icon.anchoredPosition = local + new Vector2(0f, bob);
         icon.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, ease);
         group.alpha = ease;
     }
