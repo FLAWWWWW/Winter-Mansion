@@ -55,8 +55,6 @@ public class BookReader : MonoBehaviour
     private bool _isTransitioning;
 
     private InputMode _previousInputMode = InputMode.Explore;
-    private CursorLockMode _previousLockState;
-    private bool _previousCursorVisibility;
 
     private Coroutine _panelFade;
 
@@ -176,16 +174,6 @@ public class BookReader : MonoBehaviour
             InputModeController.Instance.SetMode(InputMode.Locked);
         }
 
-
-        // Показываем курсор.
-
-        _previousLockState = Cursor.lockState;
-        _previousCursorVisibility = Cursor.visible;
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-
         // Заполняем книгу.
 
         if (_titleText != null)
@@ -259,9 +247,6 @@ public class BookReader : MonoBehaviour
 
     private void RestoreAfterClosing()
     {
-        Cursor.lockState = _previousLockState;
-        Cursor.visible = _previousCursorVisibility;
-
         if (InputModeController.Instance != null)
         {
             InputModeController.Instance.SetMode(_previousInputMode);

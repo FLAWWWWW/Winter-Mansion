@@ -48,7 +48,6 @@ GameObject:
   - component: {fileID: 8699938140142289494}
   - component: {fileID: 295772169827412733}
   - component: {fileID: -1689142992372332232}
-  - component: {fileID: -2071035667700849673}
   - component: {fileID: 2094777587393449093}
   - component: {fileID: 6909993055258173942}
   m_Layer: 0
@@ -240,40 +239,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusHolder
   activeEffects: []
---- !u!114 &-2071035667700849673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6331972270958608311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9312ac90001967f49ac670c7933d6bc6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeathSequenceController
-  _globalVolume: {fileID: 0}
-  _blackFadeGroup: {fileID: 0}
-  _gameOverRoot: {fileID: 0}
-  _gameOverCanvasGroup: {fileID: 0}
-  _buttonsCanvasGroup: {fileID: 0}
-  _buttonsAppearDelay: 1
-  _buttonsFadeDuration: 0.4
-  _buttonsRectTransform: {fileID: 0}
-  _buttonsSlideDistance: 40
-  _vignetteDuration: 2
-  _finalVignetteIntensity: 0.9
-  _finalVignetteSmoothness: 0.9
-  _accelerationPower: 2
-  _blackFadeDuration: 0.2
-  _gameOverFadeDuration: 0.4
-  _heartbeatSource: {fileID: 0}
-  _heartbeatClip: {fileID: 8300000, guid: 2bf0d744ba609ce47bf78120c13335c3, type: 3}
-  _heartbeatMaxVolume: 0.9
-  _heartbeatPitch: 1.15
-  _onDeathStarted:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &2094777587393449093
 MonoBehaviour:
   m_ObjectHideFlags: 0
