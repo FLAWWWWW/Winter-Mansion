@@ -6342,7 +6342,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7839225494550202868, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: firstDialogueId
-      value: npc_choice_demo
+      value: anya_greeting
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
