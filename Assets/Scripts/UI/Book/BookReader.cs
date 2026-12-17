@@ -117,7 +117,7 @@ public class BookReader : MonoBehaviour
 
 
         if (keyboard.escapeKey.wasPressedThisFrame ||
-            keyboard.eKey.wasPressedThisFrame)
+            keyboard.enterKey.wasPressedThisFrame)
         {
             Close();
             return;

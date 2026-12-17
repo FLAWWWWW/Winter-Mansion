@@ -59,11 +59,25 @@ public class PlayerController : EntityController
             if (distance <= 0f) return;
         }
 
-        Vector3 dir = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+        Vector3 dir;
 
+        CameraFollow activeCamera = CameraManager.Instance != null ? CameraManager.Instance.ActiveCamera : null;
+
+        if (activeCamera != null)
+        {
+            dir = activeCamera.GetCameraRelativeDirection(moveInput);
+        }
+        else
+        {
+            dir = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+        }
+
+        if (dir.sqrMagnitude < 0.0001f) return;
         // Не даём выйти за пределы карты (границы NavMesh).
-        Vector3 target = NavMeshBounds.ClampMove(rb.position, rb.position + dir * distance);
+        Vector3 desiredPosition = rb.position + dir * distance;
 
+        Vector3 target = NavMeshBounds.ClampMove(rb.position, desiredPosition);
+        
         if (CombatManager.combatActive)
         {
             // Списываем реально пройденное (у края карты — меньше).
