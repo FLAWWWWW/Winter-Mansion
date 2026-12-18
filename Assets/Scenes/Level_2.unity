@@ -229,6 +229,7 @@ Transform:
   - {fileID: 419284488}
   - {fileID: 1722536614}
   - {fileID: 94660797}
+  - {fileID: 1302071874}
   m_Father: {fileID: 1822645088}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &94660796
@@ -388,6 +389,7 @@ MonoBehaviour:
   lookAheadSmooth: 0.4
   lookAheadHoldTime: 0.15
   allowManualRotation: 0
+  maxRotAngle: 60
   useObstructionAvoidance: 0
   obstructionMask:
     serializedVersion: 2
@@ -3706,6 +3708,7 @@ MonoBehaviour:
   lookAheadSmooth: 0.4
   lookAheadHoldTime: 0.15
   allowManualRotation: 1
+  maxRotAngle: 60
   useObstructionAvoidance: 1
   obstructionMask:
     serializedVersion: 2
@@ -9068,6 +9071,79 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1286670739}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1302071873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1302071874}
+  - component: {fileID: 1302071875}
+  m_Layer: 0
+  m_Name: TutorialBattleChain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1302071874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302071873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 67446532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1302071875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302071873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da3368c1e76bb7647b70748761703677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleChainTutorial
+  _caster: {fileID: 674190092}
+  _openingTutorial: {fileID: 94660798}
+  _subtitle: {fileID: 18728432}
+  _comboHint: {fileID: 603795150}
+  _chainSpell: {fileID: 11400000, guid: 7713897e97de26743aa92c5f7413f386, type: 2}
+  _allowedActions:
+  - PlayMusic
+  _startText: "\u0411\u041E\u0419 \u041D\u0410\u0427\u0410\u041B\u0421\u042F!\n\u0427\u0442\u043E\u0431\u044B
+    \u0432\u044B\u0437\u0432\u0430\u0442\u044C \u0446\u0435\u043F\u043D\u0443\u044E
+    \u043C\u043E\u043B\u043D\u0438\u044E, \u043D\u0430\u0436\u043C\u0438 F, \u0437\u0430\u0442\u0435\u043C
+    \u0432\u0432\u0435\u0434\u0438 \u043A\u043E\u043C\u0431\u0438\u043D\u0430\u0446\u0438\u044E
+    \u0441\u0442\u0440\u0435\u043B\u043E\u043A."
+  _targetText: "\u041E\u0422\u041B\u0418\u0427\u041D\u041E!\n\u041D\u0430\u0432\u0435\u0434\u0438
+    \u043A\u0443\u0440\u0441\u043E\u0440 \u043D\u0430 \u0432\u0440\u0430\u0433\u0430
+    \u0438 \u043D\u0430\u0436\u043C\u0438 \u041B\u041A\u041C. \u041C\u043E\u043B\u043D\u0438\u044F
+    \u0441\u043C\u043E\u0436\u0435\u0442 \u043F\u0435\u0440\u0435\u043F\u0440\u044B\u0433\u043D\u0443\u0442\u044C
+    \u043D\u0430 \u0434\u0440\u0443\u0433\u0438\u0445 \u0432\u0440\u0430\u0433\u043E\u0432
+    \u0440\u044F\u0434\u043E\u043C."
+  _retryText: "\u041A\u041E\u041C\u0411\u0418\u041D\u0410\u0426\u0418\u042F \u041D\u0415
+    \u041F\u041E\u041B\u0423\u0427\u0418\u041B\u0410\u0421\u042C.\n\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439
+    \u0435\u0449\u0451 \u0440\u0430\u0437."
+  _nextTurnText: "\u041D\u0435 \u0443\u0441\u043F\u0435\u043B? \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439
+    \u0432\u044B\u0437\u0432\u0430\u0442\u044C \u0446\u0435\u043F\u043D\u0443\u044E
+    \u043C\u043E\u043B\u043D\u0438\u044E \u0432 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+    \u0445\u043E\u0434."
+  _successText: "\u041E\u0422\u041B\u0418\u0427\u041D\u041E! \u0426\u0415\u041F\u041D\u0410\u042F
+    \u041C\u041E\u041B\u041D\u0418\u042F \u0412\u042B\u041F\u0423\u0429\u0415\u041D\u0410!"
+  _retryDelay: 0.8
+  _successTextDuration: 3
 --- !u!1 &1339105410
 GameObject:
   m_ObjectHideFlags: 0
