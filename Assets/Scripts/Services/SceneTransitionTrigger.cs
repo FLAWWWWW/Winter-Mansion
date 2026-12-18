@@ -109,6 +109,7 @@ public class SceneTransitionTrigger : MonoBehaviour
             InputMode.Locked
         );
 
+        SaveSystem.Instance?.SaveActiveSlot();
         // Запускаем переход на постоянном SceneLoader.
         SceneLoader.Instance.LoadScene(_sceneName);
 

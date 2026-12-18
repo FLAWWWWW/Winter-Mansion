@@ -27,6 +27,12 @@ public class WinterMansionMenuController : MonoBehaviour
     [SerializeField] private PauseMenu _pauseMenu;
 
     [SerializeField] private OptionsPanel _optionsPanel;
+    
+    [Header("Save Slots")]
+
+    [SerializeField] private SaveSlotPanel _saveSlotPanel;
+
+    [SerializeField] private Button _continueGameButton;
     // =========================================
     // DEFAULT BUTTON SELECTIONSt
 
@@ -182,6 +188,7 @@ public class WinterMansionMenuController : MonoBehaviour
         // Загружаем сохранённые значения громкости.
 
         SyncAudioSettingsUI();
+        RefreshContinueButton();
     }
 
 
@@ -207,6 +214,12 @@ public class WinterMansionMenuController : MonoBehaviour
         if (_optionsPanel != null && _optionsPanel.IsVisible)
         {
             BackFromOptions();
+            return;
+        }
+        if (_saveSlotPanel != null &&
+            _saveSlotPanel.IsVisible)
+        {
+            CloseSaveSlots();
             return;
         }
 
@@ -305,8 +318,333 @@ public class WinterMansionMenuController : MonoBehaviour
     
     public void NewGame()
     {
-        StartCoroutine(NewGameStart());
+        OpenSaveSlots(true);
     }
+    
+    // =========================================
+// OPEN SAVE SLOTS
+// =========================================
+
+private void OpenSaveSlots(bool newGameMode)
+{
+    if (_transitioning || _saveSlotPanel == null)
+        return;
+
+
+    ClearEventSystemSelection();
+
+    _titleScreen.Hide();
+
+    _pauseMenu.Hide();
+
+    _optionsPanel.Hide();
+
+
+    SetEventSystemNavigation(true);
+
+    MenuBracketButton.UseNavigationMode();
+
+
+    if (newGameMode)
+    {
+        _saveSlotPanel.OpenForNewGame();
+    }
+    else
+    {
+        _saveSlotPanel.OpenForLoadGame();
+    }
+}
+
+
+// =========================================
+// LOAD GAME MENU
+// =========================================
+
+public void LoadGame()
+{
+    OpenSaveSlots(false);
+}
+
+
+// =========================================
+// CONTINUE GAME
+// =========================================
+
+public void ContinueGame()
+{
+    if (_transitioning)
+        return;
+
+
+    if (SaveSystem.Instance == null)
+    {
+        Debug.LogError("SaveSystem was not found.");
+        return;
+    }
+
+
+    int slotIndex =
+        SaveSystem.Instance.GetMostRecentSlotIndex();
+
+
+    if (slotIndex < 0)
+    {
+        LoadGame();
+        return;
+    }
+
+
+    LoadSaveSlot(slotIndex);
+}
+
+
+// =========================================
+// CREATE NEW GAME IN SLOT
+// =========================================
+
+public void StartNewGameInSlot(int slotIndex)
+{
+    if (_transitioning)
+        return;
+
+
+    if (SaveSystem.Instance == null)
+        return;
+
+
+    bool created =
+        SaveSystem.Instance.CreateNewSave(slotIndex);
+
+
+    if (!created)
+    {
+        Debug.LogWarning(
+            "Could not create save in selected slot."
+        );
+
+        _saveSlotPanel?.RefreshSlots();
+
+        return;
+    }
+
+
+    // Новая игра начинается с Level_1.
+
+    StartCoroutine(
+        StartGameplayFromSave("Level_1")
+    );
+}
+
+
+// =========================================
+// LOAD SELECTED SAVE
+// =========================================
+
+public void LoadSaveSlot(int slotIndex)
+{
+    if (_transitioning)
+        return;
+
+
+    if (SaveSystem.Instance == null)
+        return;
+
+
+    bool selected =
+        SaveSystem.Instance.SelectSaveSlot(slotIndex);
+
+
+    if (!selected)
+        return;
+
+
+    SaveGameData data =
+        SaveSystem.Instance.ActiveSaveData;
+
+
+    if (data == null)
+        return;
+
+
+    if (!Application.CanStreamedLevelBeLoaded(data.sceneName))
+    {
+        Debug.LogError(
+            $"Saved scene '{data.sceneName}' " +
+            "is missing from Build Settings."
+        );
+
+        return;
+    }
+
+
+    StartCoroutine(
+        StartGameplayFromSave(data.sceneName)
+    );
+}
+
+
+// =========================================
+// START GAMEPLAY
+// =========================================
+
+private IEnumerator StartGameplayFromSave(string sceneName)
+{
+    if (_transitioning)
+        yield break;
+
+
+    if (!Application.CanStreamedLevelBeLoaded(sceneName))
+    {
+        Debug.LogError(
+            $"Scene '{sceneName}' is missing from Build Settings."
+        );
+
+        yield break;
+    }
+
+
+    if (SceneLoader.Instance == null ||
+        SceneLoader.Instance.IsLoading)
+    {
+        Debug.LogError("SceneLoader is unavailable or busy.");
+        yield break;
+    }
+
+
+    _transitioning = true;
+
+
+    // Отключаем кнопки меню.
+
+    _menuGroup.interactable = false;
+
+    _menuGroup.blocksRaycasts = false;
+
+
+    ClearEventSystemSelection();
+
+    SetEventSystemNavigation(false);
+
+
+    // Закрываем страницы меню.
+
+    _titleScreen.Hide();
+
+    _pauseMenu.Hide();
+
+    _optionsPanel.Hide();
+
+    _saveSlotPanel?.HideWithoutReturn();
+
+
+    // Меняем музыку.
+
+    AudioSystem.Instance?.SetMenuActive(false);
+
+
+    // Загружаем выбранную сцену.
+
+    yield return SceneLoader.Instance.LoadSceneRoutine(
+        sceneName,
+        false
+    );
+
+    while (SaveSystem.Instance != null &&
+           SaveSystem.Instance.IsRestoringPlayer)
+    {
+        yield return null;
+    }
+    // Проверяем, что переход действительно состоялся.
+
+    if (SceneManager.GetActiveScene().name != sceneName)
+    {
+        Debug.LogError(
+            "The requested gameplay scene was not loaded."
+        );
+
+
+        _transitioning = false;
+
+        _menuRoot.SetActive(true);
+
+        _menuGroup.interactable = true;
+
+        _menuGroup.blocksRaycasts = true;
+
+        SetEventSystemNavigation(true);
+
+        ShowTitlePage();
+
+        yield break;
+    }
+
+
+    _gameStarted = true;
+
+    _paused = false;
+
+    _optionsOpenedFromPause = false;
+
+
+    _menuRoot.SetActive(false);
+
+
+    Time.timeScale = 1f;
+
+    SetInputMode(InputMode.Explore);
+
+
+    Cursor.lockState = CursorLockMode.Locked;
+
+    Cursor.visible = false;
+
+
+    // Показываем новую сцену после затемнения.
+
+    yield return FadeFromBlack();
+
+
+    _transitioning = false;
+}
+
+
+// =========================================
+// CLOSE SAVE SLOTS
+// =========================================
+
+public void CloseSaveSlots()
+{
+    if (_saveSlotPanel != null)
+        _saveSlotPanel.HideWithoutReturn();
+
+
+    ShowTitlePage();
+
+    SetEventSystemNavigation(true);
+
+    MenuBracketButton.UsePointerMode();
+
+    _titleScreen.SelectFirstButton();
+}
+
+
+// =========================================
+// CONTINUE BUTTON STATE
+// =========================================
+
+private void RefreshContinueButton()
+{
+    if (_continueGameButton == null)
+        return;
+
+
+    bool hasSave =
+        SaveSystem.Instance != null &&
+        SaveSystem.Instance.GetMostRecentSlotIndex() >= 0;
+
+
+    _continueGameButton.interactable = hasSave;
+}
 
     // =========================================
     // PAUSE MENU
@@ -455,8 +793,12 @@ public class WinterMansionMenuController : MonoBehaviour
         _menuGroup.blocksRaycasts = false;
 
         ClearEventSystemSelection();
+        
+        SaveSystem.Instance?.SaveActiveSlot();
 
         AudioSystem.Instance?.SetMenuActive(true);
+        
+        
 
         yield return SceneLoader.Instance.LoadSceneRoutine(
             "Menu",
@@ -490,6 +832,8 @@ public class WinterMansionMenuController : MonoBehaviour
         MenuBracketButton.UsePointerMode();
 
         _titleScreen.SelectFirstButton();
+
+        RefreshContinueButton();
 
         yield return FadeFromBlack();
 
@@ -619,6 +963,7 @@ public class WinterMansionMenuController : MonoBehaviour
         _pauseMenu.Hide();
         _optionsPanel.Hide();
         
+        _saveSlotPanel?.HideWithoutReturn();
         _titleScreen.Show();
     }
 
