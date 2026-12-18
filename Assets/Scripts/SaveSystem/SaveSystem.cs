@@ -127,6 +127,7 @@ public class SaveSystem : MonoBehaviour
 
     public bool CreateNewSave(int slotIndex)
     {
+        DialogueFlags.ClearAll();
         if (!IsValidSlot(slotIndex))
         {
             Debug.LogError("SaveSystem: Invalid slot number.");
@@ -189,6 +190,7 @@ public class SaveSystem : MonoBehaviour
 
     public bool SelectSaveSlot(int slotIndex)
     {
+        DialogueFlags.ClearAll();
         if (!IsValidSlot(slotIndex))
             return false;
 
