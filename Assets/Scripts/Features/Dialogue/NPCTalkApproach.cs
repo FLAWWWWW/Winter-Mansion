@@ -30,7 +30,7 @@ public class NPCTalkApproach : MonoBehaviour
     private Rigidbody playerBody;
     private bool walking;
 
-    private const float ArriveDistance = 0.02f;
+    private const float ArriveDistance = 0.03f;
     private const float ArriveAngle = 1f;
 
     public void Begin(Transform playerTransform)

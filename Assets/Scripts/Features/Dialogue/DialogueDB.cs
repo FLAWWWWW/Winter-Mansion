@@ -87,7 +87,7 @@ public class DialogueDB : ScriptableObject
     }
 
     //Sample data
-    public const string SampleGreetingId = "npc_greeting";
+    public const string AnyaGreetingID = "anya_greeting";
     public const string SampleChoiceDemoId = "npc_choice_demo";
     public const string SampleSecondId = "npc_greeting_second";
     public const string SampleRepeatId = "npc_greeting_repeat";
@@ -137,15 +137,15 @@ public class DialogueDB : ScriptableObject
     {
         return new DialogueSequence
         {
-            id = SampleGreetingId,
+            id = AnyaGreetingID,
             maxBubbles = 0,
             lines = new List<DialogueLine>
             {
-                new DialogueLine { speaker = "Villager", text = "Oh! A traveler. It's been a long while since anyone came this way." },
-                new DialogueLine { speaker = "Villager", text = "The roads have been quiet ever since the wild magic started acting up." },
-                new DialogueLine { speaker = "Villager", text = "If you're heading north, keep your wits about you." },
-                new DialogueLine { speaker = "Villager", text = "And whatever you do, don't trust the glowing lights." },
-                new DialogueLine { speaker = "Villager", text = "Well, that's all I know. Safe travels!" },
+                new DialogueLine { speaker = "Villager", text = "A тут миленько не находишь?" },
+                new DialogueLine { speaker = "Player", speakerType = DialogueSpeakerType.Player, text = "Мгм, очень." },
+                new DialogueLine { speaker = "Villager", text = "Этот кабинет неплохо сохранился... Думала найти тут безделушек!" },
+                new DialogueLine { speaker = "Player", speakerType = DialogueSpeakerType.Player, text = "И как продвигаются поиски?" },
+                new DialogueLine { speaker = "Villager", text = "Я только зашла, вот стол взломать пытаюсь..." },
             }
         };
     }

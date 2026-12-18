@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Serialization;
+using System.Collections.Generic;
 
 //Makes an NPC talk when the player interacts with it.
 //Which conversation plays depends on how many times the player has already talked to this NPC:
@@ -19,6 +20,10 @@ public class NPCDialogue : MonoBehaviour, IInteractable
 
     [Tooltip("Played every time after the second. Leave empty to play the second dialogue again (or the first, if that is empty too).")]
     [SerializeField] private string repeatDialogueId;
+
+    [Header("Reactions to world events")]
+    [Tooltip("Checked BEFORE the first/second/repeat variants. Each entry plays once, the next time you talk after its flag is set.")]
+    [SerializeField] private NPCFlagReaction[] reactions;
 
     [Header("Bubbles")]
     [Tooltip("Where the bubbles float from (an empty child above the NPC's head). Defaults to this transform.")]
@@ -41,6 +46,15 @@ public class NPCDialogue : MonoBehaviour, IInteractable
     private Transform talker;
     private bool isTalking;
     private int timesTalked;
+    // Flags this NPC has already reacted to, so each reaction plays only once. Not saved, like timesTalked.
+    private readonly HashSet<string> heardReactions = new HashSet<string>();
+    // True while the world has changed in a way this NPC has not talked about yet. The "!" icon will use this.
+    public bool HasPendingReaction => FindPendingReaction() != null;
+    // "Something new to say": the player has never talked to this NPC (and there is a first dialogue to play),
+    // or the world changed in a way this NPC has not reacted to yet. Second/repeat variants do not count.
+    public bool HasSomethingNew =>
+        (timesTalked == 0 && !string.IsNullOrWhiteSpace(firstDialogueId)) || HasPendingReaction;
+ 
     private NPCTalkApproach approach; // optional companion that walks the player over and turns the NPC
     private CharacterAnimator talkerAnimator; // turns the player's model; null = rotate the player itself
     private Rigidbody talkerBody;
@@ -61,7 +75,8 @@ public class NPCDialogue : MonoBehaviour, IInteractable
 
         if (manager.IsActive) return false; // already talking (to us or someone else)
 
-        string dialogueId = PickDialogueId();
+        NPCFlagReaction reaction = FindPendingReaction();
+        string dialogueId = reaction != null ? reaction.dialogueId : PickDialogueId();
 
         Transform anchor = bubbleAnchor != null ? bubbleAnchor : transform;
         talker = FindPlayerRoot(interactor);
@@ -74,7 +89,9 @@ public class NPCDialogue : MonoBehaviour, IInteractable
             return false; // nothing started (for example a mistyped ID), so this does not count as a conversation
         }
 
-        timesTalked++;
+        // A reaction does not count as a normal visit, so the first/second/repeat order is not disturbed.
+        if (reaction != null) heardReactions.Add(reaction.flag);
+        else timesTalked++;
 
         StartFacing();
 
@@ -91,6 +108,21 @@ public class NPCDialogue : MonoBehaviour, IInteractable
         if (timesTalked == 0) return firstDialogueId;
         if (timesTalked == 1) return FirstNonEmpty(secondDialogueId, firstDialogueId);
         return FirstNonEmpty(repeatDialogueId, secondDialogueId, firstDialogueId);
+    }
+
+    // The first reaction whose flag is set, that has a dialogue ID, and that this NPC has not played yet.
+    private NPCFlagReaction FindPendingReaction()
+    {
+        if (reactions == null) return null;
+ 
+        foreach (NPCFlagReaction r in reactions)
+        {
+            if (r == null || string.IsNullOrWhiteSpace(r.flag) || string.IsNullOrWhiteSpace(r.dialogueId)) continue;
+            if (heardReactions.Contains(r.flag)) continue;
+            if (DialogueFlags.IsSet(r.flag)) return r;
+        }
+ 
+        return null;
     }
 
     private static string FirstNonEmpty(params string[] ids)
