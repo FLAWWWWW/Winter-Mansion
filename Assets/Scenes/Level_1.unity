@@ -6631,11 +6631,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4321670850385064471, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.707106781
+      value: 0.70710677
       objectReference: {fileID: 0}
     - target: {fileID: 4321670850385064471, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.707106781
+      value: 0.70710677
       objectReference: {fileID: 0}
     - target: {fileID: 4321670850385064471, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -6643,11 +6643,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5620177770583545341, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_Height
-      value: 2.76451452
+      value: 2.7645144
       objectReference: {fileID: 0}
     - target: {fileID: 5620177770583545341, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_Center.y
-      value: 0.382257258
+      value: 0.38225725
       objectReference: {fileID: 0}
     - target: {fileID: 5673583574244413945, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_Enabled
@@ -6695,15 +6695,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8731655842840454683, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.53
+      value: 1.31
       objectReference: {fileID: 0}
     - target: {fileID: 8731655842840454683, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2.61
+      value: -2.37
       objectReference: {fileID: 0}
     - target: {fileID: 8731655842840454683, guid: cf4532e39defd4794bfbc9581722c3f7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.74
+      value: 2.43
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6802,7 +6802,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1446505674
 RectTransform:
   m_ObjectHideFlags: 0
