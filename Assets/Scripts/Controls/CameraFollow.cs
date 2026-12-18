@@ -19,6 +19,7 @@ public class CameraFollow : MonoBehaviour
     [Header("Camera Rotation")]
     [SerializeField] private bool allowManualRotation = true;
 
+    [SerializeField, Range(0f, 180f)] private float maxRotAngle = 60f;
 
     [Header("Wall Detection")]
     [SerializeField] private bool useObstructionAvoidance = true;
@@ -263,10 +264,7 @@ public class CameraFollow : MonoBehaviour
             return;
 
 
-        _currentYaw = Mathf.Repeat(
-            _currentYaw + deltaAngle,
-            360f
-        );
+        _currentYaw = Mathf.Clamp(_currentYaw + deltaAngle, -maxRotAngle, maxRotAngle);
     }
 
 
@@ -539,5 +537,7 @@ public class CameraFollow : MonoBehaviour
 
         obstructionSmoothTime =
             Mathf.Max(0.01f, obstructionSmoothTime);
+
+        maxRotAngle = Mathf.Clamp(maxRotAngle, 0f, 180f);
     }
 }
