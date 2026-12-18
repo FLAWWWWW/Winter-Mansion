@@ -33,6 +33,7 @@ public static class LevelRestartFlags
     /// <summary>Вызвать прямо перед SceneManager.LoadScene при рестарте уровня.</summary>
     public static void PrepareRestart()
     {
+        DialogueFlags.ClearAll();
         _sceneName = SceneManager.GetActiveScene().name;
         _skipIntro = true;
 

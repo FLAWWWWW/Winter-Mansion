@@ -1,11 +1,5 @@
 using UnityEngine;
 
-// Shows a "!" above an NPC while it has something NEW to say:
-//  - a first conversation the player has never had, or
-//  - a reaction to a world event it has not talked about yet.
-// It does NOT show for the second/repeat variants, because those are not new.
-// The icon is an ordinary object in the 3D world (a child of the NPC), turned to face the camera,
-// so it needs no canvas and stays correct however the UI is organised.
 [RequireComponent(typeof(NPCDialogue))]
 public class NPCAttentionIcon : MonoBehaviour
 {
