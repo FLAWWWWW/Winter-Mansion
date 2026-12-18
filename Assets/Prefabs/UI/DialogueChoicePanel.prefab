@@ -110,7 +110,9 @@ MonoBehaviour:
   maxWidth: 420
   panelPadding: {x: 12, y: 10}
   rowSpacing: 4
-  horizontalOffset: 50
+  horizontalOffset: 150
+  holdDuration: 0.6
+  releaseDrainSpeed: 4
   appearDuration: 0.15
   riseSharpness: 14
   spawnDropDistance: 30

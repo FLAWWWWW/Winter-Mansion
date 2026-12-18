@@ -56,6 +56,7 @@ public class DialogueManager : MonoBehaviour
     private readonly Queue<DialogueReplyLine> pendingReplies = new Queue<DialogueReplyLine>();
 
     private DialogueChoicePanel choicePanel;
+    private Direction? heldDirection; // the arrow key currently being held to pick an answer (null = none)
     private DialogueSequence sequence;
     private DialogueBubble newestBubble;
     private Transform anchor;
@@ -243,6 +244,7 @@ public class DialogueManager : MonoBehaviour
         if (!choicePanel.Show(line.choices)) return false;
 
         choosing = true;
+        heldDirection = null;
         newestBubble = null;
 
         // The menu takes one slot in the stack, so the oldest bubbles may need to fade to make room.
@@ -254,11 +256,38 @@ public class DialogueManager : MonoBehaviour
 
     private void HandleChoiceInput(Keyboard keyboard)
     {
-        if (choicePanel == null || choicePanel.IsSelecting) return;
-        if (!TryReadChoiceKey(keyboard, out Direction direction)) return;
-        if (!choicePanel.TryGetChoice(direction, out DialogueChoice choice)) return;
-
-        choicePanel.Select(direction, () => OnChoiceMade(choice));
+        if (choicePanel == null || choicePanel.IsSelecting)
+        {
+            heldDirection = null;
+            return;
+        }
+ 
+        // A fresh press starts the hold. Pressing a different arrow switches to it (and its bar starts from empty).
+        // A key that was already down when the menu opened is ignored, so you never pick by accident.
+        if (TryReadChoiceKey(keyboard, out Direction pressed) && choicePanel.TryGetChoice(pressed, out _))
+            heldDirection = pressed;
+ 
+        // Letting go cancels the hold. The bar drains back.
+        if (heldDirection.HasValue && !keyboard[KeyFor(heldDirection.Value)].isPressed)
+            heldDirection = null;
+ 
+        // The panel fills the held row's bar and tells us when it is full.
+        if (choicePanel.UpdateHold(heldDirection, Time.unscaledDeltaTime, out Direction completed)
+            && choicePanel.TryGetChoice(completed, out DialogueChoice choice))
+        {
+            heldDirection = null;
+            choicePanel.Select(completed, () => OnChoiceMade(choice));
+        }
+    }
+ 
+    private Key KeyFor(Direction direction)
+    {
+        switch (direction)
+        {
+            case Direction.Up: return choiceUpKey;
+            case Direction.Right: return choiceRightKey;
+            default: return choiceDownKey;
+        }
     }
 
     private bool TryReadChoiceKey(Keyboard keyboard, out Direction direction)

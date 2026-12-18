@@ -39,7 +39,15 @@ public class DialogueChoiceRow : MonoBehaviour
     private GameObject arrowInstance;
     private string preview = "";
 
+    // The hold-to-confirm bar: a child Image that is created in code and grows from the left edge.
+    private RectTransform fillRect;
+    private Image fillImage;
+    private bool highlighted;
+
     public Direction Direction { get; private set; }
+
+    // 0 = empty, 1 = full (the key has been held long enough).
+    public float HoldProgress { get; private set; }
 
 
     public float OutsideIconExtent => iconPlacement == ChoiceIconPlacement.RightOutside ? outsideIconGap + iconSize : 0f;
@@ -96,7 +104,44 @@ public class DialogueChoiceRow : MonoBehaviour
                 graphic.raycastTarget = false;
         }
 
+        CreateFill();
         SetHighlighted(false);
+    }
+
+    // Builds the progress bar as the first child, so it draws behind the text and the arrow.
+    // Done in code so the row prefab does not need to change.
+    private void CreateFill()
+    {
+        GameObject fillObject = new GameObject("HoldFill", typeof(RectTransform), typeof(Image));
+        fillObject.transform.SetParent(transform, false);
+        fillObject.transform.SetAsFirstSibling();
+
+        fillRect = (RectTransform)fillObject.transform;
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = new Vector2(0f, 1f); // the right edge (anchorMax.x) is what grows
+        fillRect.offsetMin = Vector2.zero;
+        fillRect.offsetMax = Vector2.zero;
+
+        fillImage = fillObject.GetComponent<Image>();
+        fillImage.raycastTarget = false;
+        fillImage.color = selectedColor; // same yellow as the "selected" colour
+        fillImage.enabled = false;
+    }
+
+    // progress 0..1: how much of the row is filled, and how much the arrow has grown.
+    public void SetFill(float progress)
+    {
+        HoldProgress = Mathf.Clamp01(progress);
+
+        if (fillRect != null)
+        {
+            fillRect.anchorMax = new Vector2(HoldProgress, 1f);
+            fillImage.enabled = HoldProgress > 0f;
+        }
+
+        // The arrow swells while it is being held. A fully selected row keeps the scale SetHighlighted gave it.
+        if (!highlighted && iconHolder != null)
+            iconHolder.localScale = Vector3.one * Mathf.Lerp(1f, selectedIconScale, HoldProgress);
     }
 
     public void SetPreview(string text)
@@ -105,8 +150,10 @@ public class DialogueChoiceRow : MonoBehaviour
         if (label != null) label.text = preview;
     }
 
-    public void SetHighlighted(bool highlighted)
+    public void SetHighlighted(bool isHighlighted)
     {
+        highlighted = isHighlighted;
+
         if (highlight != null) highlight.color = highlighted ? selectedColor : normalColor;
         if (iconHolder != null) iconHolder.localScale = highlighted ? Vector3.one * selectedIconScale : Vector3.one;
     }

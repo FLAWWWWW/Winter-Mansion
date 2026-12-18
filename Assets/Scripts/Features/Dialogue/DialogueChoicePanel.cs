@@ -26,6 +26,12 @@ public class DialogueChoicePanel : MonoBehaviour
     [Tooltip("Horizontal shift in pixels from the stack's centre. Match the player bubble style's offset.")]
     [SerializeField] private float horizontalOffset = 50f;
 
+    [Header("Hold to confirm")]
+    [Tooltip("How long (seconds) an arrow key must be held to pick that answer. 0 = a single press picks it, like before.")]
+    [SerializeField, Min(0f)] private float holdDuration = 0.6f;
+    [Tooltip("How fast the bar empties after the key is released, as a share of the bar per second. Higher = faster.")]
+    [SerializeField, Min(0f)] private float releaseDrainSpeed = 4f;
+
     [Header("Animation")]
     [SerializeField] private float appearDuration = 0.15f;
     [Tooltip("How snappily the panel moves when the stack shifts. Higher = faster.")]
@@ -143,6 +149,7 @@ public class DialogueChoicePanel : MonoBehaviour
             bool inUse = choiceByDirection.TryGetValue(row.Direction, out DialogueChoice choice);
             row.gameObject.SetActive(inUse);
             row.SetHighlighted(false);
+            row.SetFill(0f); // every menu starts with empty bars
             if (!inUse) continue;
 
             row.SetPreview(choice.preview);
@@ -190,7 +197,11 @@ public class DialogueChoicePanel : MonoBehaviour
         if (!choiceByDirection.ContainsKey(direction)) return false;
 
         foreach (DialogueChoiceRow row in rows)
-            row.SetHighlighted(row.Direction == direction);
+        {
+            bool picked = row.Direction == direction;
+            row.SetHighlighted(picked);
+            if (!picked) row.SetFill(0f); // a bar that was still draining stops here
+        }
 
         if (selectFlashDuration <= 0f)
         {
@@ -203,6 +214,38 @@ public class DialogueChoicePanel : MonoBehaviour
         selectTimer = selectFlashDuration;
         pendingCallback = onComplete;
         return true;
+    }
+
+    // Called by the DialogueManager every frame while the menu is open.
+    // 'held' is the arrow key currently being held (null = none). The held row's bar fills, the others drain.
+    // Returns true on the frame a bar reaches full, with that direction in 'completed'.
+    public bool UpdateHold(Direction? held, float dt, out Direction completed)
+    {
+        completed = Direction.Up;
+        if (!IsVisible || selecting) return false;
+
+        bool finished = false;
+
+        foreach (DialogueChoiceRow row in rows)
+        {
+            if (!row.gameObject.activeSelf) continue;
+
+            bool isHeld = held.HasValue && row.Direction == held.Value;
+            float progress = row.HoldProgress;
+
+            if (isHeld) progress = holdDuration <= 0f ? 1f : Mathf.Min(1f, progress + dt / holdDuration);
+            else progress = Mathf.Max(0f, progress - dt * releaseDrainSpeed);
+
+            row.SetFill(progress);
+
+            if (isHeld && progress >= 1f)
+            {
+                completed = row.Direction;
+                finished = true;
+            }
+        }
+
+        return finished;
     }
 
     public void Hide()
