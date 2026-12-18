@@ -5,13 +5,6 @@ using UnityEngine.UI;
 
 public class SaveSlotPanel : MonoBehaviour
 {
-    private enum PanelMode
-    {
-        NewGame,
-        LoadGame
-    }
-
-
     [Header("Main Panel")]
 
     [SerializeField] private GameObject _pageRoot;
@@ -42,31 +35,24 @@ public class SaveSlotPanel : MonoBehaviour
     [SerializeField] private WinterMansionMenuController _menuController;
 
 
-    private PanelMode _currentMode;
-
     private int _pendingDeleteSlot = -1;
 
     private bool _initialized;
 
 
     public bool IsVisible =>
-        _pageRoot != null && _pageRoot.activeSelf;
+        _pageRoot != null &&
+        _pageRoot.activeSelf;
 
 
-    // =========================================
+
     // INITIALIZATION
-    // =========================================
-
-    private void Awake()
-    {
-        Initialize();
-    }
 
 
-    private void Initialize()
+    private bool Initialize()
     {
         if (_initialized)
-            return;
+            return true;
 
 
         if (_pageRoot == null)
@@ -77,11 +63,11 @@ public class SaveSlotPanel : MonoBehaviour
             _slotViews.Length != SaveSystem.SlotCount)
         {
             Debug.LogError(
-                "SaveSlotPanel: Assign exactly 3 SaveSlotView objects.",
+                "SaveSlotPanel: Exactly 3 slots are required.",
                 this
             );
 
-            return;
+            return false;
         }
 
 
@@ -94,7 +80,7 @@ public class SaveSlotPanel : MonoBehaviour
                     this
                 );
 
-                return;
+                return false;
             }
 
 
@@ -103,94 +89,85 @@ public class SaveSlotPanel : MonoBehaviour
 
 
         if (_backButton != null)
+        {
+            _backButton.onClick.RemoveListener(Close);
+
             _backButton.onClick.AddListener(Close);
+        }
 
 
         if (_confirmDeleteButton != null)
         {
-            _confirmDeleteButton.onClick.AddListener(
-                ConfirmDelete
-            );
+            _confirmDeleteButton.onClick.RemoveListener(ConfirmDelete);
+
+            _confirmDeleteButton.onClick.AddListener(ConfirmDelete);
         }
 
 
         if (_cancelDeleteButton != null)
         {
-            _cancelDeleteButton.onClick.AddListener(
-                CancelDelete
-            );
+            _cancelDeleteButton.onClick.RemoveListener(CancelDelete);
+
+            _cancelDeleteButton.onClick.AddListener(CancelDelete);
         }
-
-
-        if (_deleteConfirmationRoot != null)
-            _deleteConfirmationRoot.SetActive(false);
 
 
         _initialized = true;
 
-        _pageRoot.SetActive(false);
+        return true;
     }
 
 
-    // =========================================
-    // OPEN
-    // =========================================
 
-    public void OpenForNewGame()
+    // OPEN SAVE SELECTION
+
+
+    public void OpenSelection()
     {
-        Open(PanelMode.NewGame);
-    }
-
-
-    public void OpenForLoadGame()
-    {
-        Open(PanelMode.LoadGame);
-    }
-
-
-    private void Open(PanelMode mode)
-    {
-        Initialize();
-
-        if (!_initialized)
+        if (!Initialize())
             return;
 
 
         if (SaveSystem.Instance == null)
         {
             Debug.LogError(
-                "SaveSlotPanel: SaveSystem was not found."
+                "SaveSlotPanel: SaveSystem was not found.",
+                this
             );
 
             return;
         }
 
 
-        _currentMode = mode;
-
-
         if (_headerText != null)
         {
             _headerText.text =
-                mode == PanelMode.NewGame
-                ? "SELECT SAVE SLOT"
-                : "LOAD GAME";
+                "SELECT YOUR SAVE";
+        }
+
+
+        if (_deleteConfirmationRoot != null)
+        {
+            _deleteConfirmationRoot.SetActive(false);
         }
 
 
         _pageRoot.SetActive(true);
 
+
         RefreshSlots();
+
 
         MenuBracketButton.UseNavigationMode();
 
-        SelectFirstAvailableButton();
+
+        SelectFirstAvailableSlot();
     }
 
 
-    // =========================================
+
     // REFRESH SLOTS
-    // =========================================
+
 
     public void RefreshSlots()
     {
@@ -204,19 +181,53 @@ public class SaveSlotPanel : MonoBehaviour
                 SaveSystem.Instance.GetSlotData(i);
 
 
-            _slotViews[i].Refresh(
-                data,
-                _currentMode == PanelMode.NewGame
-            );
+            _slotViews[i].Refresh(data);
         }
     }
 
 
-    // =========================================
-    // SELECT FIRST BUTTON
-    // =========================================
 
-    private void SelectFirstAvailableButton()
+    // SELECT SLOT
+
+
+    public void SelectSlot(int slotIndex)
+    {
+        if (SaveSystem.Instance == null ||
+            _menuController == null)
+        {
+            Debug.LogError(
+                "SaveSlotPanel: SaveSystem or MenuController is missing.",
+                this
+            );
+
+            return;
+        }
+
+
+        SaveGameData data =
+            SaveSystem.Instance.GetSlotData(slotIndex);
+
+
+        // Пустая ячейка — новая игра.
+
+        if (data == null)
+        {
+            _menuController.StartNewGameInSlot(slotIndex);
+            return;
+        }
+
+
+        // Занятая ячейка — загрузка существующей игры.
+
+        _menuController.LoadSaveSlot(slotIndex);
+    }
+
+
+
+    // SELECT FIRST SLOT
+
+
+    private void SelectFirstAvailableSlot()
     {
         if (EventSystem.current == null)
             return;
@@ -224,7 +235,8 @@ public class SaveSlotPanel : MonoBehaviour
 
         foreach (SaveSlotView slot in _slotViews)
         {
-            Button button = slot.FirstAvailableButton;
+            Button button = slot.SelectableButton;
+
 
             if (button == null || !button.interactable)
                 continue;
@@ -239,41 +251,9 @@ public class SaveSlotPanel : MonoBehaviour
     }
 
 
-    // =========================================
-    // LOAD SLOT
-    // =========================================
 
-    public void LoadSlot(int slotIndex)
-    {
-        if (_currentMode != PanelMode.LoadGame)
-            return;
-
-
-        if (_menuController != null)
-            _menuController.LoadSaveSlot(slotIndex);
-    }
-
-
-    // =========================================
-    // CREATE NEW GAME
-    // =========================================
-
-    public void CreateNewGame(int slotIndex)
-    {
-        if (_currentMode != PanelMode.NewGame)
-            return;
-
-
-        if (_menuController != null)
-        {
-            _menuController.StartNewGameInSlot(slotIndex);
-        }
-    }
-
-
-    // =========================================
     // DELETE REQUEST
-    // =========================================
+
 
     public void RequestDeleteSlot(int slotIndex)
     {
@@ -291,7 +271,7 @@ public class SaveSlotPanel : MonoBehaviour
         if (_deleteConfirmationRoot == null)
         {
             Debug.LogError(
-                "SaveSlotPanel: Confirmation panel is missing.",
+                "SaveSlotPanel: Delete Confirmation Root is missing.",
                 this
             );
 
@@ -311,9 +291,9 @@ public class SaveSlotPanel : MonoBehaviour
     }
 
 
-    // =========================================
+
     // CONFIRM DELETE
-    // =========================================
+
 
     private void ConfirmDelete()
     {
@@ -333,16 +313,21 @@ public class SaveSlotPanel : MonoBehaviour
 
 
         if (_deleteConfirmationRoot != null)
+        {
             _deleteConfirmationRoot.SetActive(false);
+        }
 
 
         RefreshSlots();
+
+
+        SelectFirstAvailableSlot();
     }
 
 
-    // =========================================
+
     // CANCEL DELETE
-    // =========================================
+
 
     private void CancelDelete()
     {
@@ -350,20 +335,25 @@ public class SaveSlotPanel : MonoBehaviour
 
 
         if (_deleteConfirmationRoot != null)
+        {
             _deleteConfirmationRoot.SetActive(false);
+        }
     }
 
 
-    // =========================================
+
     // CLOSE
-    // =========================================
+
 
     public void Close()
     {
         HideWithoutReturn();
 
+
         if (_menuController != null)
+        {
             _menuController.CloseSaveSlots();
+        }
     }
 
 
@@ -373,10 +363,14 @@ public class SaveSlotPanel : MonoBehaviour
 
 
         if (_deleteConfirmationRoot != null)
+        {
             _deleteConfirmationRoot.SetActive(false);
+        }
 
 
         if (_pageRoot != null)
+        {
             _pageRoot.SetActive(false);
+        }
     }
 }

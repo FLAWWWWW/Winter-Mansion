@@ -28,7 +28,7 @@ public class SaveSystem : MonoBehaviour
     public SaveGameData ActiveSaveData => _activeData;
     
     public bool IsRestoringPlayer { get; private set; }
-
+    public bool IsPreparingScene { get; private set; }
 
     // =========================================
     // INITIALIZATION
@@ -171,6 +171,8 @@ public class SaveSystem : MonoBehaviour
 
 
         _pendingPlayerRestore = false;
+        IsPreparingScene = false;
+        IsRestoringPlayer = false;
 
         _autoSaveTimer = 0f;
 
@@ -212,6 +214,8 @@ public class SaveSystem : MonoBehaviour
         _activeData = data;
 
         _pendingPlayerRestore = data.hasPlayerPosition;
+        IsPreparingScene = false;
+        IsRestoringPlayer = false;
 
         _autoSaveTimer = 0f;
 
@@ -378,12 +382,10 @@ public class SaveSystem : MonoBehaviour
 
         if (!IsGameplayScene(scene.name))
             return;
-
-
+        IsPreparingScene = true;
         if (_pendingPlayerRestore)
         {
             IsRestoringPlayer = true;
-
             StartCoroutine(
                 RestorePlayerAfterLoad(scene.name)
             );
@@ -432,6 +434,8 @@ public class SaveSystem : MonoBehaviour
 
             IsRestoringPlayer = false;
 
+            IsPreparingScene = false;
+
             yield break;
         }
 
@@ -467,13 +471,11 @@ public class SaveSystem : MonoBehaviour
 
 
         _pendingPlayerRestore = false;
+        
+        SaveActiveSlot();
 
         IsRestoringPlayer = false;
-
-
-// Обновляем данные после успешной загрузки.
-
-        SaveActiveSlot();
+        IsPreparingScene = false;
     }
 
 
@@ -483,15 +485,32 @@ public class SaveSystem : MonoBehaviour
 
     private IEnumerator CaptureNewScene(string sceneName)
     {
-        // Ждём создания игрока.
+        // Ждём создания игрока и инициализации сцены.
 
-        yield return null;
+        PlayerController player = null;
+
+
+        for (int i = 0; i < 20; i++)
+        {
+            yield return null;
+
+            player = FindObjectOfType<PlayerController>();
+
+            if (player != null)
+                break;
+        }
+
+
+        // Ждём физический кадр.
 
         yield return new WaitForFixedUpdate();
 
 
         if (_activeData == null)
+        {
+            IsPreparingScene = false;
             yield break;
+        }
 
 
         _activeData.sceneName = sceneName;
@@ -499,12 +518,36 @@ public class SaveSystem : MonoBehaviour
         _activeData.levelName =
             GetLevelDisplayName(sceneName);
 
+
         _activeData.hasPlayerPosition = false;
 
 
-        // Сохраняем позицию в новом уровне.
+        if (player != null)
+        {
+            _activeData.playerPosition =
+                player.transform.position;
+
+            _activeData.playerRotation =
+                player.transform.rotation;
+
+            _activeData.hasPlayerPosition = true;
+        }
+        else
+        {
+            Debug.LogWarning(
+                "[SaveSystem] Player wasn't found during new scene capture."
+            );
+        }
+
+
+        // Записываем новые данные.
 
         SaveActiveSlot();
+
+
+        // Сцена теперь подготовлена.
+
+        IsPreparingScene = false;
     }
 
 

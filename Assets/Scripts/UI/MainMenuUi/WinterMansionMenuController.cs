@@ -10,12 +10,7 @@ using UnityEngine.UI;
 
 public class WinterMansionMenuController : MonoBehaviour
 {
-// =========================================
-// UI COMPONENTS
-// =========================================
-
     [Header("UI Root")]
-
     [SerializeField] private GameObject _menuRoot;
     [SerializeField] private CanvasGroup _menuGroup;
 
@@ -32,7 +27,6 @@ public class WinterMansionMenuController : MonoBehaviour
 
     [SerializeField] private SaveSlotPanel _saveSlotPanel;
 
-    [SerializeField] private Button _continueGameButton;
     // =========================================
     // DEFAULT BUTTON SELECTIONSt
 
@@ -188,7 +182,6 @@ public class WinterMansionMenuController : MonoBehaviour
         // Загружаем сохранённые значения громкости.
 
         SyncAudioSettingsUI();
-        RefreshContinueButton();
     }
 
 
@@ -315,55 +308,47 @@ public class WinterMansionMenuController : MonoBehaviour
             yield return null;
         }
     }
+
+    public void StartGame()
+    {
+        OpenSaveSlots();
+    }
     
     public void NewGame()
     {
-        OpenSaveSlots(true);
+        StartGame();
     }
     
-    // =========================================
-// OPEN SAVE SLOTS
-// =========================================
-
-private void OpenSaveSlots(bool newGameMode)
-{
-    if (_transitioning || _saveSlotPanel == null)
-        return;
-
-
-    ClearEventSystemSelection();
-
-    _titleScreen.Hide();
-
-    _pauseMenu.Hide();
-
-    _optionsPanel.Hide();
-
-
-    SetEventSystemNavigation(true);
-
-    MenuBracketButton.UseNavigationMode();
-
-
-    if (newGameMode)
+    public void LoadGame()
     {
-        _saveSlotPanel.OpenForNewGame();
+        StartGame();
     }
-    else
+    private void OpenSaveSlots()
     {
-        _saveSlotPanel.OpenForLoadGame();
+        if (_transitioning || _saveSlotPanel == null)
+            return;
+
+
+        ClearEventSystemSelection();
+
+
+        _titleScreen.Hide();
+
+        _pauseMenu.Hide();
+
+        _optionsPanel.Hide();
+
+
+        SetEventSystemNavigation(true);
+
+        MenuBracketButton.UseNavigationMode();
+
+
+        // Теперь открываем только единый экран профилей.
+
+        _saveSlotPanel.OpenSelection();
     }
-}
 
-
-// =========================================
-// LOAD GAME MENU
-// =========================================
-
-public void LoadGame()
-{
-    OpenSaveSlots(false);
-}
 
 
 // =========================================
@@ -481,12 +466,6 @@ public void LoadSaveSlot(int slotIndex)
         StartGameplayFromSave(data.sceneName)
     );
 }
-
-
-// =========================================
-// START GAMEPLAY
-// =========================================
-
 private IEnumerator StartGameplayFromSave(string sceneName)
 {
     if (_transitioning)
@@ -514,7 +493,14 @@ private IEnumerator StartGameplayFromSave(string sceneName)
     _transitioning = true;
 
 
-    // Отключаем кнопки меню.
+    // =====================================
+    // 1. DISABLE MENU INPUT
+    // =====================================
+
+    // ВАЖНО:
+    // Не скрываем страницы меню здесь!
+    // Они должны оставаться видимыми,
+    // пока FadeOverlay полностью не станет чёрным.
 
     _menuGroup.interactable = false;
 
@@ -526,35 +512,57 @@ private IEnumerator StartGameplayFromSave(string sceneName)
     SetEventSystemNavigation(false);
 
 
-    // Закрываем страницы меню.
-
-    _titleScreen.Hide();
-
-    _pauseMenu.Hide();
-
-    _optionsPanel.Hide();
-
-    _saveSlotPanel?.HideWithoutReturn();
-
-
-    // Меняем музыку.
+    // Переключаем музыку заранее.
 
     AudioSystem.Instance?.SetMenuActive(false);
 
 
-    // Загружаем выбранную сцену.
+    // =====================================
+    // 2. FADE TO BLACK AND LOAD SCENE
+    // =====================================
+
+    // SceneLoader сначала затемнит текущий экран,
+    // а уже потом начнёт загружать новую сцену.
 
     yield return SceneLoader.Instance.LoadSceneRoutine(
         sceneName,
         false
     );
 
+
+    // =====================================
+    // 3. WAIT FOR SAVE SYSTEM
+    // =====================================
+
+    // Ждём, пока SaveSystem найдёт игрока
+    // и восстановит его позицию.
+
     while (SaveSystem.Instance != null &&
-           SaveSystem.Instance.IsRestoringPlayer)
+           SaveSystem.Instance.IsPreparingScene)
     {
         yield return null;
     }
-    // Проверяем, что переход действительно состоялся.
+
+
+    // =====================================
+    // 4. WAIT FOR CAMERA INITIALIZATION
+    // =====================================
+
+    // Даём камере несколько кадров,
+    // чтобы она успела занять правильное положение.
+
+    yield return null;
+
+    yield return new WaitForEndOfFrame();
+
+    yield return null;
+
+    yield return new WaitForEndOfFrame();
+
+
+    // =====================================
+    // 5. VERIFY SCENE
+    // =====================================
 
     if (SceneManager.GetActiveScene().name != sceneName)
     {
@@ -563,20 +571,43 @@ private IEnumerator StartGameplayFromSave(string sceneName)
         );
 
 
-        _transitioning = false;
+        // Возвращаем меню.
 
         _menuRoot.SetActive(true);
+
+        _menuGroup.alpha = 1f;
 
         _menuGroup.interactable = true;
 
         _menuGroup.blocksRaycasts = true;
 
+
         SetEventSystemNavigation(true);
 
-        ShowTitlePage();
+
+        AudioSystem.Instance?.SetMenuActive(true);
+
+
+        // Снимаем чёрное затемнение,
+        // чтобы игрок не остался на чёрном экране.
+
+        yield return FadeFromBlack();
+
+
+        _transitioning = false;
 
         yield break;
     }
+
+
+    // =====================================
+    // 6. HIDE MENU WHILE SCREEN IS BLACK
+    // =====================================
+
+    // Только теперь можно выключить меню.
+    // На экране всё ещё находится чёрный FadeOverlay.
+
+    _menuRoot.SetActive(false);
 
 
     _gameStarted = true;
@@ -586,8 +617,9 @@ private IEnumerator StartGameplayFromSave(string sceneName)
     _optionsOpenedFromPause = false;
 
 
-    _menuRoot.SetActive(false);
-
+    // =====================================
+    // 7. PREPARE GAMEPLAY
+    // =====================================
 
     Time.timeScale = 1f;
 
@@ -599,12 +631,22 @@ private IEnumerator StartGameplayFromSave(string sceneName)
     Cursor.visible = false;
 
 
-    // Показываем новую сцену после затемнения.
+    // =====================================
+    // 8. SHOW GAMEPLAY
+    // =====================================
+
+    // Убираем чёрное затемнение.
+    // Игрок увидит уже подготовленную сцену.
 
     yield return FadeFromBlack();
 
 
     _transitioning = false;
+
+
+    Debug.Log(
+        $"[Menu] Gameplay started successfully: {sceneName}"
+    );
 }
 
 
@@ -632,19 +674,6 @@ public void CloseSaveSlots()
 // CONTINUE BUTTON STATE
 // =========================================
 
-private void RefreshContinueButton()
-{
-    if (_continueGameButton == null)
-        return;
-
-
-    bool hasSave =
-        SaveSystem.Instance != null &&
-        SaveSystem.Instance.GetMostRecentSlotIndex() >= 0;
-
-
-    _continueGameButton.interactable = hasSave;
-}
 
     // =========================================
     // PAUSE MENU
@@ -832,8 +861,6 @@ private void RefreshContinueButton()
         MenuBracketButton.UsePointerMode();
 
         _titleScreen.SelectFirstButton();
-
-        RefreshContinueButton();
 
         yield return FadeFromBlack();
 

@@ -75,7 +75,15 @@ public class ScreenFade : Singleton<ScreenFade>
 
     public void FadeOut(Action onComplete = null)
     {
-        FadeTo(0f, onComplete);
+        FadeTo(0f, () =>
+        {
+            if (_fadeGroup != null)
+            {
+                _fadeGroup.interactable = false;
+                _fadeGroup.blocksRaycasts = false;
+            }
+            onComplete?.Invoke();
+        });
     }
 
     private void FadeTo(float target, Action onComplete)

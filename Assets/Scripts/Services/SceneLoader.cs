@@ -7,12 +7,7 @@ public class SceneLoader : Singleton<SceneLoader>
     private bool _isLoading;
 
     public bool IsLoading => _isLoading;
-
-
-    // =========================================
-    // LOAD SCENE
-    // =========================================
-
+    
     public IEnumerator LoadSceneRoutine(
         string sceneName,
         bool fadeOutAfterLoad = true)
@@ -20,11 +15,13 @@ public class SceneLoader : Singleton<SceneLoader>
         if (_isLoading)
         {
             Debug.LogWarning(
-                "SceneLoader: another scene is loading."
+                "SceneLoader: another scene is loading.",
+                this
             );
 
             yield break;
         }
+
 
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
@@ -37,24 +34,60 @@ public class SceneLoader : Singleton<SceneLoader>
             yield break;
         }
 
+
         _isLoading = true;
+
 
         ScreenFade fade = ScreenFade.Instance;
 
-        bool fadeCompleted = fade == null;
 
-        // Начинаем затемнение.
+        // =====================================
+        // 1. FADE TO BLACK
+        // =====================================
+
         if (fade != null)
         {
+            bool fadeCompleted = false;
+
+
             fade.FadeToBlack(() =>
             {
                 fadeCompleted = true;
             });
+
+
+            while (!fadeCompleted)
+            {
+                yield return null;
+            }
+
+
+            // Обязательно показываем полностью чёрный кадр
+            // ДО активации новой сцены.
+
+            yield return new WaitForEndOfFrame();
+        }
+        else
+        {
+            Debug.LogError(
+                "SceneLoader: ScreenFade service not found! " +
+                "Scene loading was cancelled to prevent visual flash.",
+                this
+            );
+
+            _isLoading = false;
+
+            yield break;
         }
 
-        // Загружаем новую сцену.
+
+        // =====================================
+        // 2. START LOADING
+        // =====================================
+
         AsyncOperation operation =
             SceneManager.LoadSceneAsync(sceneName);
+
 
         if (operation == null)
         {
@@ -67,37 +100,71 @@ public class SceneLoader : Singleton<SceneLoader>
             yield break;
         }
 
-        // Не активируем сцену раньше времени.
+
+        // Сначала загружаем сцену,
+        // но не показываем её.
+
         operation.allowSceneActivation = false;
 
-        // Ждём и загрузки, и затемнения.
-        while (operation.progress < 0.9f || !fadeCompleted)
+
+        // Ждём полной готовности к активации.
+
+        while (operation.progress < 0.9f)
         {
             yield return null;
         }
 
+
+        // Восстанавливаем обычное время.
+
         Time.timeScale = 1f;
 
-        // Активируем сцену.
+
+        // =====================================
+        // 3. ACTIVATE SCENE
+        // =====================================
+
         operation.allowSceneActivation = true;
+
 
         while (!operation.isDone)
         {
             yield return null;
         }
 
-        // Даём новой сцене завершить Awake/OnEnable.
+
+        // =====================================
+        // 4. SCENE INITIALIZATION
+        // =====================================
+
+        // Даём Unity завершить Awake / OnEnable / Start.
+
         yield return null;
 
-        // Убираем затемнение, если этого хочет вызывающий код.
+        yield return new WaitForEndOfFrame();
+
+        yield return null;
+
+        yield return new WaitForEndOfFrame();
+
+
+        // Всё это время экран остаётся чёрным.
+
+
+        // =====================================
+        // 5. FADE OUT
+        // =====================================
+
         if (fadeOutAfterLoad && fade != null)
         {
             bool fadeOutCompleted = false;
+
 
             fade.FadeOut(() =>
             {
                 fadeOutCompleted = true;
             });
+
 
             while (!fadeOutCompleted)
             {
@@ -105,19 +172,26 @@ public class SceneLoader : Singleton<SceneLoader>
             }
         }
 
+
         _isLoading = false;
 
+
         Debug.Log(
-            $"SceneLoader: loaded '{sceneName}'."
+            $"SceneLoader: loaded '{sceneName}'.",
+            this
         );
     }
 
 
-    // Упрощённый вызов из Button OnClick.
+    // =========================================
+    // SIMPLE LOAD
+    // =========================================
+
     public void LoadScene(string sceneName)
     {
         if (_isLoading)
             return;
+
 
         StartCoroutine(
             LoadSceneRoutine(sceneName)
