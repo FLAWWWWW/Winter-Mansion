@@ -31,6 +31,7 @@ public class Interactor : MonoBehaviour
         if (InputModeController.Instance != null && !InputModeController.Instance.IsActionAllowed("Interact"))
         {
             hoverController?.ClearOutlines(this);
+            if (promptController != null) promptController.Hide();
             return;
         }
 
