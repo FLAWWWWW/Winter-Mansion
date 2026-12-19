@@ -49,7 +49,7 @@ Material:
     - _rotate_speed: 2
     - _wave_speed: 1.5
     m_Colors:
-    - _outline_color: {r: 0.5698112, g: 0, b: 0, a: 1}
+    - _outline_color: {r: 1, g: 0.18039216, b: 0.5647059, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6416816587399013553
